@@ -168,10 +168,24 @@ jobs:
             FILE_VER="3.0.0"
           fi
 
-          SHORT_SHA=$(git rev-parse --short HEAD)
-          TAG_NAME="v${FILE_VER}-rev${SHORT_SHA}"
+          git fetch --tags --force
+
+          BASE_TAG="v${FILE_VER}"
+          TAG_NAME="${BASE_TAG}"
+          IS_PRERELEASE="false"
+
+          if git rev-parse -q --verify "refs/tags/${TAG_NAME}" >/dev/null; then
+            IS_PRERELEASE="true"
+            IDX=1
+            while git rev-parse -q --verify "refs/tags/${BASE_TAG}-prerelease${IDX}" >/dev/null; do
+              IDX=$((IDX + 1))
+            done
+            TAG_NAME="${BASE_TAG}-prerelease${IDX}"
+          fi
+
           echo "TAG_NAME=${TAG_NAME}" >> $GITHUB_ENV
-          echo "RELEASE_TITLE=Discord Utilities v${FILE_VER} (${TAG_NAME})" >> $GITHUB_ENV
+          echo "IS_PRERELEASE=${IS_PRERELEASE}" >> $GITHUB_ENV
+          echo "RELEASE_TITLE=Discord Utilities ${TAG_NAME}" >> $GITHUB_ENV
 
           PREV_TAG=$(git describe --tags --abbrev=0 HEAD^ 2>/dev/null || echo "")
 
@@ -218,7 +232,7 @@ jobs:
           name: ${{ env.RELEASE_TITLE }}
           body_path: ${{ env.CHANGELOG_PATH }}
           draft: false
-          prerelease: false
+          prerelease: ${{ env.IS_PRERELEASE == 'true' }}
           files: |
             release_artifacts/**/*.zip
         env:
