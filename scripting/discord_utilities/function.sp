@@ -1231,7 +1231,6 @@ stock void KillBot()
 {
 	if (g_hBot != null)
 	{
-		g_hBot.StopListeningToChannels();
 		g_hBot.StopListening();
 		delete g_hBot;
 	}
