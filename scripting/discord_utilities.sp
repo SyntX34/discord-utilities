@@ -1,9 +1,9 @@
 #pragma dynamic 250000
 
 #include <sourcemod>
-#include <autoexecconfig>
 #include <SteamWorks>
 #include <discord>
+#include <autoexecconfig>
 #include <discord_utilities>
 
 #undef REQUIRE_PLUGIN
