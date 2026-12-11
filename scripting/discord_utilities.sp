@@ -1,6 +1,4 @@
 #pragma dynamic 250000
-#pragma newdecls required
-#pragma semicolon 1
 
 #include <sourcemod>
 #include <autoexecconfig>
@@ -18,6 +16,9 @@
 #include <basecomm>
 #include <materialadmin>
 #define REQUIRE_PLUGIN
+
+#pragma newdecls required
+#pragma semicolon 1
 
 #include "discord_utilities/global.sp"
 #include "discord_utilities/natives.sp"
