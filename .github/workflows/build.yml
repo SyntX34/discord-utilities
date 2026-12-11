@@ -1,0 +1,225 @@
+name: Build and Release Discord Utilities
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: "Publish to GitHub Releases"
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  build:
+    name: Build SM ${{ matrix.sm_version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        sm_version: ["1.11", "1.12", "1.13"]
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extract Plugin Version
+        id: version
+        run: |
+          PLUGIN_VER=$(grep -E '#define PLUGIN_VERSION' scripting/discord_utilities/global.sp | awk -F'"' '{print $2}')
+          if [ -z "$PLUGIN_VER" ]; then
+            PLUGIN_VER="3.0.0"
+          fi
+          echo "Found plugin version: ${PLUGIN_VER}"
+          echo "PLUGIN_VERSION=${PLUGIN_VER}" >> $GITHUB_ENV
+
+      - name: Setup SourceMod Compiler
+        id: setup_sm
+        run: |
+          BRANCH="${{ matrix.sm_version }}"
+          echo "Setting up SourceMod ${BRANCH}..."
+
+          HTML=$(curl -sSL "https://sm.alliedmods.net/smdrop/${BRANCH}/")
+          FILENAME=$(echo "$HTML" | grep -oE 'sourcemod-[0-9\.\-]+-git[0-9]+-linux\.tar\.gz' | tail -n 1)
+
+          if [ -z "$FILENAME" ]; then
+            echo "Failed to find SourceMod download for branch ${BRANCH}"
+            exit 1
+          fi
+
+          echo "Downloading ${FILENAME}..."
+          curl -sSL -o sourcemod.tar.gz "https://sm.alliedmods.net/smdrop/${BRANCH}/${FILENAME}"
+          mkdir -p sm_compiler
+          tar -xzf sourcemod.tar.gz -C sm_compiler
+
+          echo "COMPILER_DIR=${GITHUB_WORKSPACE}/sm_compiler/addons/sourcemod/scripting" >> $GITHUB_ENV
+
+      - name: Download Third-Party Includes
+        run: |
+          mkdir -p deps_inc
+
+          # Multi-Colors
+          git clone --depth 1 https://github.com/Bara/Multi-Colors.git tmp_mc
+          cp -r tmp_mc/addons/sourcemod/scripting/include/* deps_inc/
+          rm -rf tmp_mc
+
+          # AutoExecConfig
+          curl -sSL -o deps_inc/autoexecconfig.inc https://raw.githubusercontent.com/Impact123/AutoExecConfig/development/autoexecconfig.inc
+
+          # SteamWorks
+          curl -sSL -o deps_inc/SteamWorks.inc https://raw.githubusercontent.com/KyleSanderson/SteamWorks/master/Pawn/includes/SteamWorks.inc
+
+          # SMJansson
+          curl -sSL -o deps_inc/smjansson.inc https://raw.githubusercontent.com/thraaawn/SMJansson/master/pawn/scripting/include/smjansson.inc
+          sed -i 's/VFormat(sTmp, sizeof(sTmp), sFormat, 3);/VFormat(sTmp, tmpBufferLength, sFormat, 3);/' deps_inc/smjansson.inc
+
+          # Discord API (Deathknife)
+          git clone --depth 1 https://github.com/Deathknife/sourcemod-discord.git tmp_discord
+          cp -r tmp_discord/scripting/include/* deps_inc/
+          rm -rf tmp_discord
+
+          # SourceBans++ & SourceComms++
+          curl -sSL -o deps_inc/sourcebanspp.inc https://raw.githubusercontent.com/sbpp/sourcebans-pp/master/game/addons/sourcemod/scripting/include/sourcebanspp.inc
+          curl -sSL -o deps_inc/sourcecomms.inc https://raw.githubusercontent.com/sbpp/sourcebans-pp/master/game/addons/sourcemod/scripting/include/sourcecomms.inc
+
+          # CallAdmin
+          curl -sSL -o deps_inc/calladmin.inc https://raw.githubusercontent.com/Impact123/CallAdmin/master/addons/sourcemod/scripting/include/calladmin.inc
+
+          # Shavit bhoptimer
+          curl -sSL -o deps_inc/shavit.inc https://raw.githubusercontent.com/shavitush/bhoptimer/master/addons/sourcemod/scripting/include/shavit.inc
+
+          # MaterialAdmin
+          curl -sSL -o deps_inc/materialadmin.inc https://raw.githubusercontent.com/SB-MaterialAdmin/NewServer/master/scripting/include/materialadmin.inc
+
+      - name: Compile Plugin
+        run: |
+          chmod +x "${COMPILER_DIR}/spcomp"
+          mkdir -p plugins
+
+          echo "Compiling discord_utilities.sp..."
+          "${COMPILER_DIR}/spcomp" \
+            -i"scripting/include" \
+            -i"deps_inc" \
+            -i"${COMPILER_DIR}/include" \
+            -o"plugins/discord_utilities.smx" \
+            scripting/discord_utilities.sp
+
+          if [ ! -f "plugins/discord_utilities.smx" ]; then
+            echo "Compilation failed! plugins/discord_utilities.smx not found."
+            exit 1
+          fi
+
+      - name: Package Release Directory
+        run: |
+          PKG_NAME="discord-utilities-v${{ env.PLUGIN_VERSION }}-sm${{ matrix.sm_version }}"
+          mkdir -p "${PKG_NAME}/addons/sourcemod/plugins"
+          mkdir -p "${PKG_NAME}/addons/sourcemod/translations"
+          mkdir -p "${PKG_NAME}/addons/sourcemod/scripting/include"
+          mkdir -p "${PKG_NAME}/addons/sourcemod/scripting/discord_utilities"
+
+          cp plugins/discord_utilities.smx "${PKG_NAME}/addons/sourcemod/plugins/"
+          cp -r translations/* "${PKG_NAME}/addons/sourcemod/translations/"
+          cp scripting/include/discord_utilities.inc "${PKG_NAME}/addons/sourcemod/scripting/include/"
+          cp scripting/discord_utilities.sp "${PKG_NAME}/addons/sourcemod/scripting/"
+          cp scripting/discord_utilities/* "${PKG_NAME}/addons/sourcemod/scripting/discord_utilities/"
+
+          zip -r "${PKG_NAME}.zip" "${PKG_NAME}"
+          echo "BUILT_ZIP=${PKG_NAME}.zip" >> $GITHUB_ENV
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: discord-utilities-v${{ env.PLUGIN_VERSION }}-sm${{ matrix.sm_version }}
+          path: ${{ env.BUILT_ZIP }}
+
+  release:
+    name: Generate GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_release == true
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download All Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release_artifacts
+
+      - name: Generate Changelog Body
+        id: changelog
+        run: |
+          FILE_VER=$(grep -E '#define PLUGIN_VERSION' scripting/discord_utilities/global.sp | awk -F'"' '{print $2}')
+          if [ -z "$FILE_VER" ]; then
+            FILE_VER="3.0.0"
+          fi
+
+          SHORT_SHA=$(git rev-parse --short HEAD)
+          TAG_NAME="v${FILE_VER}-rev${SHORT_SHA}"
+          echo "TAG_NAME=${TAG_NAME}" >> $GITHUB_ENV
+          echo "RELEASE_TITLE=Discord Utilities v${FILE_VER} (${TAG_NAME})" >> $GITHUB_ENV
+
+          PREV_TAG=$(git describe --tags --abbrev=0 HEAD^ 2>/dev/null || echo "")
+
+          CHANGES_FILE="changelog.md"
+
+          echo "## Downloads" > $CHANGES_FILE
+          echo "" >> $CHANGES_FILE
+          echo "This release includes compiled plugins for SourceMod **1.11**, **1.12**, and **1.13**." >> $CHANGES_FILE
+          echo "Choose the archive matching your server's SourceMod version." >> $CHANGES_FILE
+          echo "" >> $CHANGES_FILE
+          echo "## Installation" >> $CHANGES_FILE
+          echo "" >> $CHANGES_FILE
+          echo "1. Extract the archive into your server's \`addons/sourcemod/\` directory." >> $CHANGES_FILE
+          echo "2. Configure \`cfg/sourcemod/Discord-Utilities.cfg\`." >> $CHANGES_FILE
+          echo "3. Restart your server or run \`sm plugins refresh\`." >> $CHANGES_FILE
+          echo "" >> $CHANGES_FILE
+          echo "## Changes in this Release" >> $CHANGES_FILE
+          echo "" >> $CHANGES_FILE
+
+          if [ -n "$PREV_TAG" ]; then
+            COMMITS=$(git log "${PREV_TAG}..HEAD" --pretty=format:"%H|%s|%an")
+          else
+            COMMITS=$(git log -n 20 --pretty=format:"%H|%s|%an")
+          fi
+
+          if [ -z "$COMMITS" ]; then
+            echo "- Release build" >> $CHANGES_FILE
+          else
+            while IFS='|' read -r HASH SUBJECT AUTHOR; do
+              SHORT_HASH=$(echo "$HASH" | cut -c1-7)
+              COMMIT_URL="https://github.com/${{ github.repository }}/commit/${HASH}"
+              AUTHOR_URL="https://github.com/${AUTHOR}"
+              echo "* ${SUBJECT} ([${SHORT_HASH}](${COMMIT_URL})) by [@${AUTHOR}](${AUTHOR_URL})" >> $CHANGES_FILE
+            done <<< "$COMMITS"
+          fi
+
+          cat $CHANGES_FILE
+          echo "CHANGELOG_PATH=${CHANGES_FILE}" >> $GITHUB_ENV
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG_NAME }}
+          name: ${{ env.RELEASE_TITLE }}
+          body_path: ${{ env.CHANGELOG_PATH }}
+          draft: false
+          prerelease: false
+          files: |
+            release_artifacts/**/*.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

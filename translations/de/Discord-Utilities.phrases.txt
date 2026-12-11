@@ -1,0 +1,275 @@
+"Phrases"
+{
+	"CurrentMapField"
+	{
+		"de"		"Aktuelle Karte:"
+	}
+	"PlayersOnlineField"
+	{
+		"de"		"Spieler online:"
+	}
+	"DirectConnectField"
+	{
+		"de"		"Direkt verbinden:"
+	}
+	"ChatRelayFormat"
+	{
+		"de"		"{orange}{1}{default}: {2}"
+	}
+	"AdminChatRelayFormat"
+	{
+		"de"		"Admin: {orange}{1}{default}: {2}"
+	}
+	"TryAgainLater"
+	{
+		"de"		"Bitte warten. Dein Mitgliedsstatus wurde noch nicht abgerufen."
+	}
+	"DiscordRevoked"
+	{
+		"de"		"Du bist nicht mehr auf unserem Discord-Server, daher wurde dein Mitgliedsstatus widerrufen!"
+	}
+	"DiscordMissingParameters"
+	{
+		"de"		"<@{1}> Du musst eine ID für diesen Befehl angeben!"
+	}
+	"DiscordInvalidID"
+	{
+		"de"		"<@{1}> Diese ID ist ungültig, gib bitte {2} im Spiel ein und versuche es erneut!"
+	}
+	"DiscordInvalid"
+	{
+		"de"		"<@{1}> Es gibt keinen Spieler mit dieser ID. Stelle sicher, dass du auf dem Server bist!"
+	}
+	"DiscordInfo"
+	{
+		"de"		"<@{1}> Dieser Kanal dient zur Kontoverknüpfung!\nVerwendung: {2} <Verifizierungscode>"
+	}
+	"DiscordVerified"
+	{
+		"de"		"Du hast dein Konto verifiziert. ({green}{1}{default})"
+	}
+	"DiscordLinked"
+	{
+		"de"		"<@{1}> Du hast dein Konto verknüpft! ✅"
+	}
+	"DiscordAlreadyLinked"
+	{
+		"de"		"<@{1}> Dieses Discord-Konto ist bereits verknüpft! ❌"
+	}
+	"ChatRelayPrivateToAdmins"
+	{
+		"de"		"Privat an Admins: "
+	}
+	"ChatRelayAllChat"
+	{
+		"de"		"Alle-Chat: "
+	}
+	"LinkYourID"
+	{
+		"de"		"Deine ID: {grey}{1}"
+	}
+	"LinkConnect"
+	{
+		"de"		"Tritt unserem Discord-Server bei:"
+	}
+	"LinkUsage"
+	{
+		"de"		"Tippe {lime}{1} {2} {default}in {orange}#{3}"
+	}
+	"CopyPasteFromConsole"
+	{
+		"de"		"Du kannst es auch aus der {orange}Konsole{default} {lime}kopieren{default} :)"
+	}
+	"CallAdminReportHandledTitle"
+	{
+		"de"		"CallAdmin-Meldung wird bearbeitet!"
+	}
+	"CallAdminReportHandlerName"
+	{
+		"de"		"Bearbeiter:"
+	}
+	"CallAdminReportIDField"
+	{
+		"de"		"Meldungs-ID:"
+	}
+	"ServerField"
+	{
+		"de"		"Server: {1}"
+	}
+	"CallAdminReportTitle"
+	{
+		"de"		"Neue CallAdmin-Meldung!"
+	}
+	"CONSOLE"
+	{
+		"de"		"KONSOLE"
+	}
+	"SERVER"
+	{
+		"de"		"SERVER"
+	}
+	"ReporterField"
+	{
+		"de"		"Melder:"
+	}
+	"TargetField"
+	{
+		"de"		"Ziel:"
+	}
+	"ReasonField"
+	{
+		"de"		"Grund:"
+	}
+	"BugReportTitle"
+	{
+		"de"		"Neuer Fehlerbericht!"
+	}
+	"MapField"
+	{
+		"de"		"Karte:"
+	}
+	"NoReasonSpecified"
+	{
+		"de"		"Kein Grund angegeben."
+	}
+	"SourceBansTitle"
+	{
+		"de"		"Neuer Spieler vom Server gebannt!"
+	}
+	"AdminField"
+	{
+		"de"		"ADMIN:"
+	}
+	"PlayerField"
+	{
+		"de"		"SPIELER:"
+	}
+	"TEMPORARY"
+	{
+		"de"		"TEMPORÄR"
+	}
+	"MINUTE"
+	{
+		"de"		"Minute"
+	}
+	"MINUTES"
+	{
+		"de"		"Minuten"
+	}
+	"PERMANENT"
+	{
+		"de"		"PERMANENT"
+	}
+	"LengthField"
+	{
+		"de"		"DAUER"
+	}
+	"SourceBansReportTitle"
+	{
+		"de"		"Neue Meldung!"
+	}
+	"SourceCommsTitle"
+	{
+		"de"		"Neuer Spieler stummgeschaltet!"
+	}
+	"MUTE"
+	{
+		"de"		"MUTE"
+	}
+	"GAG"
+	{
+		"de"		"GAG"
+	}
+	"SILENCE"
+	{
+		"de"		"STUMM"
+	}
+	"TypeField"
+	{
+		"de"		"TYP"
+	}
+	"MustVerify"
+	{
+		"de"		"Du musst dein {lightblue}Discord{default}-Konto verifizieren! Tippe {orange}{1}"
+	}
+	"CommandDoesntExist"
+	{
+		"de"		"<@{1}> Dieser Befehl existiert auf dem Server nicht!"
+	}
+	"CommandExecuted"
+	{
+		"de"		"<@{1}> Befehl erfolgreich ausgeführt."
+	}
+	"AccountDeleted"
+	{
+		"de"		"Konto erfolgreich aus der Datenbank entfernt."
+	}
+	"ConfigReloaded"
+	{
+		"de"		"Discord Utilities Konfiguration neu geladen."
+	}
+	"BotRestarted"
+	{
+		"de"		"Discord-Bot neu gestartet."
+	}
+	"ClientsRefreshed"
+	{
+		"de"		"Alle verbundenen Spieler wurden aktualisiert."
+	}
+	"VerificationStarted"
+	{
+		"de"		"Kontoprüfung gestartet."
+	}
+	"DatabasePruned"
+	{
+		"de"		"Datenbankbereinigung ausgeführt."
+	}
+	"ChatRelayEnabled"
+	{
+		"de"		"Chat-Relay wurde {green}aktiviert{default}."
+	}
+	"ChatRelayDisabled"
+	{
+		"de"		"Chat-Relay wurde {red}deaktiviert{default}."
+	}
+	"AdminMenuTitle"
+	{
+		"de"		"Discord Utilities"
+	}
+	"AdminMenuStatus"
+	{
+		"de"		"Plugin-Status anzeigen"
+	}
+	"AdminMenuToggleRelay"
+	{
+		"de"		"Chat-Relay"
+	}
+	"AdminMenuReload"
+	{
+		"de"		"Konfiguration neu laden"
+	}
+	"AdminMenuRestartBot"
+	{
+		"de"		"Discord-Bot neu starten"
+	}
+	"AdminMenuRefreshClients"
+	{
+		"de"		"Alle Spieler aktualisieren"
+	}
+	"AdminMenuVerifyNow"
+	{
+		"de"		"Konten jetzt prüfen"
+	}
+	"AdminMenuUnlinkPlayer"
+	{
+		"de"		"Spielerkonto trennen"
+	}
+	"AdminMenuPruneDB"
+	{
+		"de"		"Datenbank bereinigen"
+	}
+	"AdminMenuNoLinkedPlayers"
+	{
+		"de"		"Keine verknüpften Spieler online"
+	}
+}

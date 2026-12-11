@@ -1,0 +1,275 @@
+"Phrases"
+{
+	"CurrentMapField"
+	{
+		"zho"		"目前地圖："
+	}
+	"PlayersOnlineField"
+	{
+		"zho"		"線上玩家："
+	}
+	"DirectConnectField"
+	{
+		"zho"		"直接連線："
+	}
+	"ChatRelayFormat"
+	{
+		"zho"		"{orange}{1}{default}: {2}"
+	}
+	"AdminChatRelayFormat"
+	{
+		"zho"		"管理員: {orange}{1}{default}: {2}"
+	}
+	"TryAgainLater"
+	{
+		"zho"		"請稍候，您的成員狀態尚未取得。"
+	}
+	"DiscordRevoked"
+	{
+		"zho"		"您已不在我們的 Discord 伺服器中，因此您的成員狀態已被撤銷！"
+	}
+	"DiscordMissingParameters"
+	{
+		"zho"		"<@{1}> 您必須為此指令提供驗證碼！"
+	}
+	"DiscordInvalidID"
+	{
+		"zho"		"<@{1}> 此驗證碼無效，請在遊戲內輸入 {2} 後再試一次！"
+	}
+	"DiscordInvalid"
+	{
+		"zho"		"<@{1}> 找不到此驗證碼對應的玩家，請確認您已連線至遊戲伺服器！"
+	}
+	"DiscordInfo"
+	{
+		"zho"		"<@{1}> 此頻道用於帳號綁定！\n用法：{2} <驗證碼>"
+	}
+	"DiscordVerified"
+	{
+		"zho"		"您已成功驗證帳號。({green}{1}{default})"
+	}
+	"DiscordLinked"
+	{
+		"zho"		"<@{1}> 您已成功綁定帳號！✅"
+	}
+	"DiscordAlreadyLinked"
+	{
+		"zho"		"<@{1}> 此 Discord 帳號已經綁定！❌"
+	}
+	"ChatRelayPrivateToAdmins"
+	{
+		"zho"		"私訊管理員："
+	}
+	"ChatRelayAllChat"
+	{
+		"zho"		"全頻聊天："
+	}
+	"LinkYourID"
+	{
+		"zho"		"您的驗證碼：{grey}{1}"
+	}
+	"LinkConnect"
+	{
+		"zho"		"加入我們的 Discord 伺服器："
+	}
+	"LinkUsage"
+	{
+		"zho"		"請在 {orange}#{3} {default}輸入 {lime}{1} {2}"
+	}
+	"CopyPasteFromConsole"
+	{
+		"zho"		"您也可以從{orange}控制台{default}{lime}複製貼上{default} :)"
+	}
+	"CallAdminReportHandledTitle"
+	{
+		"zho"		"CallAdmin 檢舉正在處理中！"
+	}
+	"CallAdminReportHandlerName"
+	{
+		"zho"		"處理管理員："
+	}
+	"CallAdminReportIDField"
+	{
+		"zho"		"檢舉編號："
+	}
+	"ServerField"
+	{
+		"zho"		"伺服器：{1}"
+	}
+	"CallAdminReportTitle"
+	{
+		"zho"		"新的 CallAdmin 檢舉！"
+	}
+	"CONSOLE"
+	{
+		"zho"		"控制台"
+	}
+	"SERVER"
+	{
+		"zho"		"伺服器"
+	}
+	"ReporterField"
+	{
+		"zho"		"檢舉人："
+	}
+	"TargetField"
+	{
+		"zho"		"對象："
+	}
+	"ReasonField"
+	{
+		"zho"		"原因："
+	}
+	"BugReportTitle"
+	{
+		"zho"		"新的錯誤回報！"
+	}
+	"MapField"
+	{
+		"zho"		"地圖："
+	}
+	"NoReasonSpecified"
+	{
+		"zho"		"未提供原因。"
+	}
+	"SourceBansTitle"
+	{
+		"zho"		"新玩家被伺服器封禁！"
+	}
+	"AdminField"
+	{
+		"zho"		"管理員："
+	}
+	"PlayerField"
+	{
+		"zho"		"玩家："
+	}
+	"TEMPORARY"
+	{
+		"zho"		"暫時"
+	}
+	"MINUTE"
+	{
+		"zho"		"分鐘"
+	}
+	"MINUTES"
+	{
+		"zho"		"分鐘"
+	}
+	"PERMANENT"
+	{
+		"zho"		"永久"
+	}
+	"LengthField"
+	{
+		"zho"		"時長"
+	}
+	"SourceBansReportTitle"
+	{
+		"zho"		"新檢舉！"
+	}
+	"SourceCommsTitle"
+	{
+		"zho"		"新玩家被禁言！"
+	}
+	"MUTE"
+	{
+		"zho"		"語音禁言"
+	}
+	"GAG"
+	{
+		"zho"		"文字禁言"
+	}
+	"SILENCE"
+	{
+		"zho"		"完全禁言"
+	}
+	"TypeField"
+	{
+		"zho"		"類型"
+	}
+	"MustVerify"
+	{
+		"zho"		"您必須驗證您的 {lightblue}Discord {default}帳號！請輸入 {orange}{1}"
+	}
+	"CommandDoesntExist"
+	{
+		"zho"		"<@{1}> 伺服器上不存在此指令！"
+	}
+	"CommandExecuted"
+	{
+		"zho"		"<@{1}> 指令執行成功。"
+	}
+	"AccountDeleted"
+	{
+		"zho"		"已成功從資料庫解除綁定該帳號。"
+	}
+	"ConfigReloaded"
+	{
+		"zho"		"已重新載入 Discord Utilities 設定。"
+	}
+	"BotRestarted"
+	{
+		"zho"		"已重新啟動 Discord 機器人。"
+	}
+	"ClientsRefreshed"
+	{
+		"zho"		"已重新整理所有線上玩家。"
+	}
+	"VerificationStarted"
+	{
+		"zho"		"已開始帳號驗證檢查。"
+	}
+	"DatabasePruned"
+	{
+		"zho"		"已執行資料庫清理。"
+	}
+	"ChatRelayEnabled"
+	{
+		"zho"		"聊天轉發已{green}啟用{default}。"
+	}
+	"ChatRelayDisabled"
+	{
+		"zho"		"聊天轉發已{red}停用{default}。"
+	}
+	"AdminMenuTitle"
+	{
+		"zho"		"Discord Utilities"
+	}
+	"AdminMenuStatus"
+	{
+		"zho"		"檢視插件狀態"
+	}
+	"AdminMenuToggleRelay"
+	{
+		"zho"		"聊天轉發"
+	}
+	"AdminMenuReload"
+	{
+		"zho"		"重新載入設定"
+	}
+	"AdminMenuRestartBot"
+	{
+		"zho"		"重新啟動 Discord 機器人"
+	}
+	"AdminMenuRefreshClients"
+	{
+		"zho"		"重新整理所有玩家"
+	}
+	"AdminMenuVerifyNow"
+	{
+		"zho"		"立即驗證帳號"
+	}
+	"AdminMenuUnlinkPlayer"
+	{
+		"zho"		"解除玩家帳號綁定"
+	}
+	"AdminMenuPruneDB"
+	{
+		"zho"		"清理資料庫"
+	}
+	"AdminMenuNoLinkedPlayers"
+	{
+		"zho"		"目前沒有已綁定的線上玩家"
+	}
+}

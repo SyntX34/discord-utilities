@@ -1,34 +1,34 @@
 methodmap DiscordRequest < Handle
 {
-	public DiscordRequest(char[] url, EHTTPMethod method)
+	public DiscordRequest(const char[] url, EHTTPMethod method)
 	{
 		Handle request = SteamWorks_CreateHTTPRequest(method, url);
 		return view_as<DiscordRequest>(request);
 	}
-	
+
 	public void SetJsonBody(Handle hJson)
 	{
 		static char stringJson[16384];
 		stringJson[0] = '\0';
-		if(hJson != null)
+		if (hJson != null)
 		{
 			json_dump(hJson, stringJson, sizeof(stringJson), 0, true);
 		}
 		SteamWorks_SetHTTPRequestRawPostBody(this, "application/json; charset=UTF-8", stringJson, strlen(stringJson));
-		if(hJson != null) delete hJson;
+		delete hJson;
 	}
-	
+
 	public void SetJsonBodyEx(Handle hJson)
 	{
 		static char stringJson[16384];
 		stringJson[0] = '\0';
-		if(hJson != null)
+		if (hJson != null)
 		{
 			json_dump(hJson, stringJson, sizeof(stringJson), 0, true);
 		}
 		SteamWorks_SetHTTPRequestRawPostBody(this, "application/json; charset=UTF-8", stringJson, strlen(stringJson));
 	}
-	
+
 	property int Timeout
 	{
 		public set(int timeout)
@@ -36,33 +36,33 @@ methodmap DiscordRequest < Handle
 			SteamWorks_SetHTTPRequestNetworkActivityTimeout(this, timeout);
 		}
 	}
-	
+
 	public void SetCallbacks(SteamWorksHTTPRequestCompleted OnComplete, SteamWorksHTTPDataReceived DataReceived)
 	{
 		SteamWorks_SetHTTPCallbacks(this, OnComplete, HeadersReceived, DataReceived);
 	}
-	
+
 	public void SetContentSize()
 	{
 		SteamWorks_SetHTTPRequestHeaderValue(this, "Content-Length", "0");
 	}
-	
+
 	public void SetContextValue(any data1, any data2)
 	{
 		SteamWorks_SetHTTPRequestContextValue(this, data1, data2);
 	}
-	
-	public void SetData(any data1, char[] route)
+
+	public void SetData(any data1, const char[] route)
 	{
 		SteamWorks_SetHTTPRequestContextValue(this, data1, UrlToDP(route));
 	}
-	
+
 	public void SetBot(DiscordBot bawt)
 	{
 		BuildAuthHeader(this, bawt);
 	}
-	
-	public void Send(char[] route)
+
+	public void Send(const char[] route)
 	{
 		DiscordSendRequest(this, route);
 	}
@@ -71,52 +71,52 @@ methodmap DiscordRequest < Handle
 public int HeadersReceived(Handle request, bool failure, any data, any datapack)
 {
 	DataPack dp = view_as<DataPack>(datapack);
-	if(failure)
+	if (failure || dp == null)
 	{
 		delete dp;
-		return;
+		return 0;
 	}
-	
+
 	char xRateLimit[16];
 	char xRateLeft[16];
 	char xRateReset[32];
-	
-	bool exists = false;
-	
-	exists = SteamWorks_GetHTTPResponseHeaderValue(request, "X-RateLimit-Limit", xRateLimit, sizeof(xRateLimit));
-	exists = SteamWorks_GetHTTPResponseHeaderValue(request, "X-RateLimit-Remaining", xRateLeft, sizeof(xRateLeft));
-	exists = SteamWorks_GetHTTPResponseHeaderValue(request, "X-RateLimit-Reset", xRateReset, sizeof(xRateReset));
-	
-	//Get url
+
+	bool hasLimit = SteamWorks_GetHTTPResponseHeaderValue(request, "X-RateLimit-Limit", xRateLimit, sizeof(xRateLimit));
+	bool hasLeft = SteamWorks_GetHTTPResponseHeaderValue(request, "X-RateLimit-Remaining", xRateLeft, sizeof(xRateLeft));
+	bool hasReset = SteamWorks_GetHTTPResponseHeaderValue(request, "X-RateLimit-Reset", xRateReset, sizeof(xRateReset));
+
 	char route[128];
-	ResetPack(dp);
-	ReadPackString(dp, route, sizeof(route));
+	dp.Reset();
+	dp.ReadString(route, sizeof(route));
 	delete dp;
-	
+
 	int reset = StringToInt(xRateReset);
-	if(reset > GetTime() + 3)
+	int now = GetTime();
+	if (reset > now + 3)
 	{
-		reset = GetTime() + 3;
+		reset = now + 3;
 	}
-	
-	if(exists)
+
+	if (hasLimit && hasLeft && hasReset)
 	{
-		SetTrieValue(hRateReset, route, reset);
-		SetTrieValue(hRateLeft, route, StringToInt(xRateLeft));
-		SetTrieValue(hRateLimit, route, StringToInt(xRateLimit));
+		g_smRateReset.SetValue(route, reset);
+		g_smRateLeft.SetValue(route, StringToInt(xRateLeft));
+		g_smRateLimit.SetValue(route, StringToInt(xRateLimit));
 	}
 	else
 	{
-		SetTrieValue(hRateReset, route, -1);
-		SetTrieValue(hRateLeft, route, -1);
-		SetTrieValue(hRateLimit, route, -1);
+		g_smRateReset.SetValue(route, -1);
+		g_smRateLeft.SetValue(route, -1);
+		g_smRateLimit.SetValue(route, -1);
 	}
+
+	return 0;
 }
 
-public Handle UrlToDP(char[] url)
+public DataPack UrlToDP(const char[] url)
 {
 	DataPack dp = new DataPack();
-	WritePackString(dp, url);
+	dp.WriteString(url);
 	return dp;
 }
 
@@ -131,56 +131,57 @@ stock void BuildAuthHeader(Handle request, DiscordBot bawt)
 
 public void DiscordSendRequest(Handle request, const char[] route)
 {
-	//Check for reset
 	int time = GetTime();
-	int resetTime;
-	
-	int defLimit = 0;
-	if(!GetTrieValue(hRateLimit, route, defLimit))
+	int resetTime = 0;
+	int defLimit = 1;
+
+	if (!g_smRateLimit.GetValue(route, defLimit))
 	{
 		defLimit = 1;
 	}
-	
-	bool exists = GetTrieValue(hRateReset, route, resetTime);
-	
-	if(!exists)
+
+	bool exists = g_smRateReset.GetValue(route, resetTime);
+
+	if (!exists)
 	{
-		SetTrieValue(hRateReset, route, GetTime() + 5);
-		SetTrieValue(hRateLeft, route, defLimit - 1);
+		g_smRateReset.SetValue(route, time + 5);
+		g_smRateLeft.SetValue(route, defLimit - 1);
 		SteamWorks_SendHTTPRequest(request);
 		return;
 	}
-	
-	if(time == -1)
+
+	if (resetTime == -1)
 	{
-		//No x-rate-limit send
+		/* No rate limit headers were returned for this route */
 		SteamWorks_SendHTTPRequest(request);
 		return;
 	}
-	
-	if(time > resetTime)
+
+	if (time > resetTime)
 	{
-		SetTrieValue(hRateLeft, route, defLimit - 1);
+		g_smRateLeft.SetValue(route, defLimit - 1);
 		SteamWorks_SendHTTPRequest(request);
 		return;
+	}
+
+	int left = 0;
+	g_smRateLeft.GetValue(route, left);
+	if (left <= 0)
+	{
+		float remaining = float(resetTime - time) + 1.0;
+		if (remaining < 1.0)
+		{
+			remaining = 1.0;
+		}
+		DataPack dp = new DataPack();
+		dp.WriteCell(request);
+		dp.WriteString(route);
+		CreateTimer(remaining, SendRequestAgain, dp, TIMER_FLAG_NO_MAPCHANGE);
 	}
 	else
 	{
-		int left;
-		GetTrieValue(hRateLeft, route, left);
-		if(left == 0)
-		{
-			float remaining = float(resetTime) - float(time) + 1.0;
-			Handle dp = new DataPack();
-			WritePackCell(dp, request);
-			WritePackString(dp, route);
-			CreateTimer(remaining, SendRequestAgain, dp);
-		}
-		else
-		{
-			left--;
-			SetTrieValue(hRateLeft, route, left);
-			SteamWorks_SendHTTPRequest(request);
-		}
+		left--;
+		g_smRateLeft.SetValue(route, left);
+		SteamWorks_SendHTTPRequest(request);
 	}
 }

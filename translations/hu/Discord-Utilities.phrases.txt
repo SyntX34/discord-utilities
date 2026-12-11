@@ -1,0 +1,275 @@
+"Phrases"
+{
+	"CurrentMapField"
+	{
+		"hu"		"Jelenlegi pálya:"
+	}
+	"PlayersOnlineField"
+	{
+		"hu"		"Elérhető Játékosok:"
+	}
+	"DirectConnectField"
+	{
+		"hu"		"Csatlakozás:"
+	}
+	"ChatRelayFormat"
+	{
+		"hu"		"{orange}{1}{default}: {2}"
+	}
+	"AdminChatRelayFormat"
+	{
+		"hu"		"Admin: {orange}{1}{default}: {2}"
+	}
+	"TryAgainLater"
+	{
+		"hu"		"Kérlek várj egy picit! A tagságod még lekérés alatt."
+	}
+	"DiscordRevoked"
+	{
+		"hu"		"Már nem vagy tagja a Discord szerverünknek, ezért a tagságod visszavonásra került!"
+	}
+	"DiscordMissingParameters"
+	{
+		"hu"		"<@{1}> Kérlek adj meg egy azonosítót a parancs használatához!"
+	}
+	"DiscordInvalidID"
+	{
+		"hu"		"<@{1}> Az általad megadott azonosító nem létezik. Használd a {2} parancsot a szerveren és próbáld újra!"
+	}
+	"DiscordInvalid"
+	{
+		"hu"		"<@{1}> Nem található kliens ezzel az azonosítóval. Kérlek csatlakozz a szerverre és próbáld újra!"
+	}
+	"DiscordInfo"
+	{
+		"hu"		"<@{1}> Ezt a szobát a fiókok megerősítésére használjuk!\nHasználat: {2} <azonosítód>"
+	}
+	"DiscordVerified"
+	{
+		"hu"		"Sikeresen megerősítetted a fiókodat! ({green}{1}{default})"
+	}
+	"DiscordLinked"
+	{
+		"hu"		"<@{1}> Sikeresen megerősítetted a fiókodat! ✅"
+	}
+	"DiscordAlreadyLinked"
+	{
+		"hu"		"<@{1}> Ez a Discord fiók már társítva van! ❌"
+	}
+	"ChatRelayPrivateToAdmins"
+	{
+		"hu"		"Üzenet Adminoknak: "
+	}
+	"ChatRelayAllChat"
+	{
+		"hu"		"Mindenkinek: "
+	}
+	"LinkYourID"
+	{
+		"hu"		"Azonosítód: {grey}{1}"
+	}
+	"LinkConnect"
+	{
+		"hu"		"Csatlakozz a Discord szerverünkhöz:"
+	}
+	"LinkUsage"
+	{
+		"hu"		"Használd a {lime}{1} {2} {default}parancsot a {orange}#{3} {default}szobában"
+	}
+	"CopyPasteFromConsole"
+	{
+		"hu"		"Ki is {lime}másolhatod {default}a {orange}konzolból{default} :)"
+	}
+	"CallAdminReportHandledTitle"
+	{
+		"hu"		"Egy jelentést éppen kezelnek!"
+	}
+	"CallAdminReportHandlerName"
+	{
+		"hu"		"Admin:"
+	}
+	"CallAdminReportIDField"
+	{
+		"hu"		"Jelentés azonosító:"
+	}
+	"ServerField"
+	{
+		"hu"		"Szerver: {1}"
+	}
+	"CallAdminReportTitle"
+	{
+		"hu"		"Új jelentés érkezett!"
+	}
+	"CONSOLE"
+	{
+		"hu"		"KONZOL"
+	}
+	"SERVER"
+	{
+		"hu"		"SZERVER"
+	}
+	"ReporterField"
+	{
+		"hu"		"Jelentő:"
+	}
+	"TargetField"
+	{
+		"hu"		"Jelentett:"
+	}
+	"ReasonField"
+	{
+		"hu"		"Indok:"
+	}
+	"BugReportTitle"
+	{
+		"hu"		"Egy új hibajelentés érkezett!"
+	}
+	"MapField"
+	{
+		"hu"		"Pálya:"
+	}
+	"NoReasonSpecified"
+	{
+		"hu"		"Nincs indok megadva."
+	}
+	"SourceBansTitle"
+	{
+		"hu"		"Új Játékos Kitiltás!"
+	}
+	"AdminField"
+	{
+		"hu"		"ADMIN:"
+	}
+	"PlayerField"
+	{
+		"hu"		"JÁTÉKOS:"
+	}
+	"TEMPORARY"
+	{
+		"hu"		"IDEIGLENES"
+	}
+	"MINUTE"
+	{
+		"hu"		"perc"
+	}
+	"MINUTES"
+	{
+		"hu"		"perc"
+	}
+	"PERMANENT"
+	{
+		"hu"		"VÉGLEGES"
+	}
+	"LengthField"
+	{
+		"hu"		"IDŐTARTAM"
+	}
+	"SourceBansReportTitle"
+	{
+		"hu"		"Új jelentés!"
+	}
+	"SourceCommsTitle"
+	{
+		"hu"		"Új Játékos Némítás!"
+	}
+	"MUTE"
+	{
+		"hu"		"HANG-TILTÁS"
+	}
+	"GAG"
+	{
+		"hu"		"ÍRÁS-TILTÁS"
+	}
+	"SILENCE"
+	{
+		"hu"		"TELJES NÉMÍTÁS"
+	}
+	"TypeField"
+	{
+		"hu"		"TÍPUS"
+	}
+	"MustVerify"
+	{
+		"hu"		"Meg kell erősítened a {lightblue}Discord {default}fiókodat! Írd be, hogy {orange}{1}"
+	}
+	"CommandDoesntExist"
+	{
+		"hu"		"<@{1}> Ez a parancs nem létezik a szerveren!"
+	}
+	"CommandExecuted"
+	{
+		"hu"		"<@{1}> Parancs sikeresen végrehajtva."
+	}
+	"AccountDeleted"
+	{
+		"hu"		"Fiók sikeresen eltávolítva az adatbázisból."
+	}
+	"ConfigReloaded"
+	{
+		"hu"		"Discord Utilities konfiguráció újratöltve."
+	}
+	"BotRestarted"
+	{
+		"hu"		"Discord bot újraindítva."
+	}
+	"ClientsRefreshed"
+	{
+		"hu"		"Minden csatlakozott játékos frissítve."
+	}
+	"VerificationStarted"
+	{
+		"hu"		"Fiókok ellenőrzése elindítva."
+	}
+	"DatabasePruned"
+	{
+		"hu"		"Adatbázis tisztítása végrehajtva."
+	}
+	"ChatRelayEnabled"
+	{
+		"hu"		"Chat továbbítás {green}engedélyezve{default}."
+	}
+	"ChatRelayDisabled"
+	{
+		"hu"		"Chat továbbítás {red}letiltva{default}."
+	}
+	"AdminMenuTitle"
+	{
+		"hu"		"Discord Utilities"
+	}
+	"AdminMenuStatus"
+	{
+		"hu"		"Plugin állapot megtekintése"
+	}
+	"AdminMenuToggleRelay"
+	{
+		"hu"		"Chat továbbítás"
+	}
+	"AdminMenuReload"
+	{
+		"hu"		"Konfiguráció újratöltése"
+	}
+	"AdminMenuRestartBot"
+	{
+		"hu"		"Discord bot újraindítása"
+	}
+	"AdminMenuRefreshClients"
+	{
+		"hu"		"Játékosok frissítése"
+	}
+	"AdminMenuVerifyNow"
+	{
+		"hu"		"Fiókok ellenőrzése most"
+	}
+	"AdminMenuUnlinkPlayer"
+	{
+		"hu"		"Játékos fiók leválasztása"
+	}
+	"AdminMenuPruneDB"
+	{
+		"hu"		"Adatbázis tisztítása"
+	}
+	"AdminMenuNoLinkedPlayers"
+	{
+		"hu"		"Nincs összekapcsolt játékos online"
+	}
+}

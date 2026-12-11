@@ -1,0 +1,58 @@
+{
+	"editor.formatOnSave": false,
+	"editor.formatOnPaste": false,
+	"editor.formatOnType": false,
+	"editor.tabSize": 4,
+	"editor.insertSpaces": false,
+	"editor.detectIndentation": true,
+	"files.eol": "\n",
+	"files.insertFinalNewline": true,
+	"files.trimTrailingWhitespace": true,
+	"files.associations": {
+		"*.sp": "sourcepawn",
+		"*.inc": "sourcepawn",
+		"*.phrases.txt": "valve-kv"
+	},
+	"[sourcepawn]": {
+		"editor.insertSpaces": false,
+		"editor.tabSize": 4
+	},
+	"[cpp]": {
+		"editor.insertSpaces": true,
+		"editor.tabSize": 4,
+		"editor.formatOnSave": false
+	},
+	"[c]": {
+		"editor.insertSpaces": true,
+		"editor.tabSize": 4,
+		"editor.formatOnSave": false
+	},
+	"[csharp]": {
+		"editor.insertSpaces": true,
+		"editor.tabSize": 4,
+		"editor.formatOnSave": false
+	},
+	"[javascript]": {
+		"editor.insertSpaces": true,
+		"editor.tabSize": 2,
+		"editor.formatOnSave": false
+	},
+	"[typescript]": {
+		"editor.insertSpaces": true,
+		"editor.tabSize": 2,
+		"editor.formatOnSave": false
+	},
+	"[json]": {
+		"editor.insertSpaces": false,
+		"editor.tabSize": 4
+	},
+	"[jsonc]": {
+		"editor.insertSpaces": false,
+		"editor.tabSize": 4
+	},
+	"C_Cpp.clang_format_fallbackStyle": "Visual Studio",
+	"C_Cpp.errorSquiggles": "enabled",
+	"dotnet.completion.showCompletionItemsFromUnimportedNamespaces": true,
+	"javascript.updateImportsOnFileMove.enabled": "always",
+	"typescript.updateImportsOnFileMove.enabled": "always"
+}

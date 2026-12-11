@@ -1,0 +1,275 @@
+"Phrases"
+{
+	"CurrentMapField"
+	{
+		"ar"		"الخريطة الحالية:"
+	}
+	"PlayersOnlineField"
+	{
+		"ar"		"اللاعبون المتصلون:"
+	}
+	"DirectConnectField"
+	{
+		"ar"		"اتصال مباشر:"
+	}
+	"ChatRelayFormat"
+	{
+		"ar"		"{orange}{1}{default}: {2}"
+	}
+	"AdminChatRelayFormat"
+	{
+		"ar"		"إدارة: {orange}{1}{default}: {2}"
+	}
+	"TryAgainLater"
+	{
+		"ar"		"يرجى الانتظار. لم يتم جلب حالة عضويتك بعد."
+	}
+	"DiscordRevoked"
+	{
+		"ar"		"لم تعد عضواً في خادم ديسكورد الخاص بنا، لذا تم إلغاء حالة عضويتك!"
+	}
+	"DiscordMissingParameters"
+	{
+		"ar"		"<@{1}> يجب عليك تقديم معرف لهذا الأمر!"
+	}
+	"DiscordInvalidID"
+	{
+		"ar"		"<@{1}> هذا المعرف غير صالح، يرجى كتابة {2} داخل اللعبة والمحاولة مرة أخرى!"
+	}
+	"DiscordInvalid"
+	{
+		"ar"		"<@{1}> لا يوجد لاعب بهذا المعرف، تأكد من اتصالك بالخادم وتحقق من المعرف!"
+	}
+	"DiscordInfo"
+	{
+		"ar"		"<@{1}> هذه القناة مخصصة لربط الحسابات!\nالاستخدام: {2} <رمز التحقق>"
+	}
+	"DiscordVerified"
+	{
+		"ar"		"تم التحقق من حسابك بنجاح. ({green}{1}{default})"
+	}
+	"DiscordLinked"
+	{
+		"ar"		"<@{1}> تم ربط حسابك بنجاح! ✅"
+	}
+	"DiscordAlreadyLinked"
+	{
+		"ar"		"<@{1}> حساب ديسكورد هذا مرتبط بالفعل! ❌"
+	}
+	"ChatRelayPrivateToAdmins"
+	{
+		"ar"		"خاص للإدارة: "
+	}
+	"ChatRelayAllChat"
+	{
+		"ar"		"الدردشة العامة: "
+	}
+	"LinkYourID"
+	{
+		"ar"		"معرفك: {grey}{1}"
+	}
+	"LinkConnect"
+	{
+		"ar"		"انضم إلى خادم ديسكورد الخاص بنا:"
+	}
+	"LinkUsage"
+	{
+		"ar"		"اكتب {lime}{1} {2} {default}في {orange}#{3}"
+	}
+	"CopyPasteFromConsole"
+	{
+		"ar"		"يمكنك أيضاً {lime}النسخ واللصق{default} من {orange}وحدة التحكم{default} :)"
+	}
+	"CallAdminReportHandledTitle"
+	{
+		"ar"		"تتم معالجة بلاغ CallAdmin!"
+	}
+	"CallAdminReportHandlerName"
+	{
+		"ar"		"اسم المشرف:"
+	}
+	"CallAdminReportIDField"
+	{
+		"ar"		"رقم البلاغ:"
+	}
+	"ServerField"
+	{
+		"ar"		"الخادم: {1}"
+	}
+	"CallAdminReportTitle"
+	{
+		"ar"		"بلاغ CallAdmin جديد!"
+	}
+	"CONSOLE"
+	{
+		"ar"		"وحدة التحكم"
+	}
+	"SERVER"
+	{
+		"ar"		"الخادم"
+	}
+	"ReporterField"
+	{
+		"ar"		"المُبلّغ:"
+	}
+	"TargetField"
+	{
+		"ar"		"المُبلّغ عنه:"
+	}
+	"ReasonField"
+	{
+		"ar"		"السبب:"
+	}
+	"BugReportTitle"
+	{
+		"ar"		"بلاغ خطأ جديد!"
+	}
+	"MapField"
+	{
+		"ar"		"الخريطة:"
+	}
+	"NoReasonSpecified"
+	{
+		"ar"		"لم يتم تحديد سبب."
+	}
+	"SourceBansTitle"
+	{
+		"ar"		"تم حظر لاعب جديد!"
+	}
+	"AdminField"
+	{
+		"ar"		"المشرف:"
+	}
+	"PlayerField"
+	{
+		"ar"		"اللاعب:"
+	}
+	"TEMPORARY"
+	{
+		"ar"		"مؤقت"
+	}
+	"MINUTE"
+	{
+		"ar"		"دقيقة"
+	}
+	"MINUTES"
+	{
+		"ar"		"دقائق"
+	}
+	"PERMANENT"
+	{
+		"ar"		"دائم"
+	}
+	"LengthField"
+	{
+		"ar"		"المدة"
+	}
+	"SourceBansReportTitle"
+	{
+		"ar"		"بلاغ جديد!"
+	}
+	"SourceCommsTitle"
+	{
+		"ar"		"تم كتم لاعب جديد!"
+	}
+	"MUTE"
+	{
+		"ar"		"كتم صوت"
+	}
+	"GAG"
+	{
+		"ar"		"كتم كتابة"
+	}
+	"SILENCE"
+	{
+		"ar"		"كتم كامل"
+	}
+	"TypeField"
+	{
+		"ar"		"النوع"
+	}
+	"MustVerify"
+	{
+		"ar"		"يجب عليك التحقق من حساب {lightblue}Discord {default}الخاص بك! اكتب {orange}{1}"
+	}
+	"CommandDoesntExist"
+	{
+		"ar"		"<@{1}> هذا الأمر غير موجود على الخادم!"
+	}
+	"CommandExecuted"
+	{
+		"ar"		"<@{1}> تم تنفيذ الأمر بنجاح."
+	}
+	"AccountDeleted"
+	{
+		"ar"		"تم إلغاء ربط الحساب من قاعدة البيانات بنجاح."
+	}
+	"ConfigReloaded"
+	{
+		"ar"		"تمت إعادة تحميل إعدادات Discord Utilities."
+	}
+	"BotRestarted"
+	{
+		"ar"		"تمت إعادة تشغيل بوت ديسكورد."
+	}
+	"ClientsRefreshed"
+	{
+		"ar"		"تم تحديث جميع اللاعبين المتصلين."
+	}
+	"VerificationStarted"
+	{
+		"ar"		"بدأ فحص التحقق من الحسابات."
+	}
+	"DatabasePruned"
+	{
+		"ar"		"تم تنفيذ تنظيف قاعدة البيانات."
+	}
+	"ChatRelayEnabled"
+	{
+		"ar"		"تم {green}تفعيل{default} نقل الدردشة."
+	}
+	"ChatRelayDisabled"
+	{
+		"ar"		"تم {red}تعطيل{default} نقل الدردشة."
+	}
+	"AdminMenuTitle"
+	{
+		"ar"		"Discord Utilities"
+	}
+	"AdminMenuStatus"
+	{
+		"ar"		"عرض حالة الإضافة"
+	}
+	"AdminMenuToggleRelay"
+	{
+		"ar"		"نقل الدردشة"
+	}
+	"AdminMenuReload"
+	{
+		"ar"		"إعادة تحميل الإعدادات"
+	}
+	"AdminMenuRestartBot"
+	{
+		"ar"		"إعادة تشغيل البوت"
+	}
+	"AdminMenuRefreshClients"
+	{
+		"ar"		"تحديث جميع اللاعبين"
+	}
+	"AdminMenuVerifyNow"
+	{
+		"ar"		"التحقق من الحسابات الآن"
+	}
+	"AdminMenuUnlinkPlayer"
+	{
+		"ar"		"إلغاء ربط حساب لاعب"
+	}
+	"AdminMenuPruneDB"
+	{
+		"ar"		"تنظيف قاعدة البيانات"
+	}
+	"AdminMenuNoLinkedPlayers"
+	{
+		"ar"		"لا يوجد لاعبون مرتبطون متصلون"
+	}
+}

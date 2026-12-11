@@ -871,7 +871,7 @@ stock Handle:json_string_format(const String:sFormat[], any:...) {
  */
 stock Handle:json_string_format_ex(tmpBufferLength, const String:sFormat[], any:...) {
 	new String:sTmp[tmpBufferLength];
-	VFormat(sTmp, sizeof(sTmp), sFormat, 3);
+	VFormat(sTmp, tmpBufferLength, sFormat, 3);
 
 	return json_string(sTmp);
 }
@@ -1317,7 +1317,7 @@ public __ext_smjansson_SetNTVOptional()
 	MarkNativeAsOptional("json_boolean");
 	MarkNativeAsOptional("json_true");
 	MarkNativeAsOptional("json_false");
-	MarkNativeAsOptional("json_null");	
+	MarkNativeAsOptional("json_null");
 
 	MarkNativeAsOptional("json_load");
 	MarkNativeAsOptional("json_load_file");

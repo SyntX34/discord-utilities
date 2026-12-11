@@ -1,0 +1,275 @@
+"Phrases"
+{
+	"CurrentMapField"
+	{
+		"no"		"Nåværende kart:"
+	}
+	"PlayersOnlineField"
+	{
+		"no"		"Spillere pålogget:"
+	}
+	"DirectConnectField"
+	{
+		"no"		"Direkte tilkobling:"
+	}
+	"ChatRelayFormat"
+	{
+		"no"		"{orange}{1}{default}: {2}"
+	}
+	"AdminChatRelayFormat"
+	{
+		"no"		"Admin: {orange}{1}{default}: {2}"
+	}
+	"TryAgainLater"
+	{
+		"no"		"Vennligst vent. Medlemsstatusen din er ikke hentet ennå."
+	}
+	"DiscordRevoked"
+	{
+		"no"		"Du er ikke lenger på vår Discord-server, så medlemsstatusen din er fjernet!"
+	}
+	"DiscordMissingParameters"
+	{
+		"no"		"<@{1}> Du må oppgi en ID for denne kommandoen!"
+	}
+	"DiscordInvalidID"
+	{
+		"no"		"<@{1}> Denne ID-en er ugyldig, skriv {2} i spillet og prøv igjen!"
+	}
+	"DiscordInvalid"
+	{
+		"no"		"<@{1}> Det finnes ingen spiller med denne ID-en. Sørg for at du er tilkoblet serveren!"
+	}
+	"DiscordInfo"
+	{
+		"no"		"<@{1}> Denne kanalen brukes til kontokobling!\nBruk: {2} <bekreftelseskode>"
+	}
+	"DiscordVerified"
+	{
+		"no"		"Du har bekreftet kontoen din. ({green}{1}{default})"
+	}
+	"DiscordLinked"
+	{
+		"no"		"<@{1}> Du har koblet kontoen din! ✅"
+	}
+	"DiscordAlreadyLinked"
+	{
+		"no"		"<@{1}> Denne Discord-kontoen er allerede koblet! ❌"
+	}
+	"ChatRelayPrivateToAdmins"
+	{
+		"no"		"Privat til admins: "
+	}
+	"ChatRelayAllChat"
+	{
+		"no"		"Alle-chat: "
+	}
+	"LinkYourID"
+	{
+		"no"		"Din ID: {grey}{1}"
+	}
+	"LinkConnect"
+	{
+		"no"		"Bli med på vår Discord-server:"
+	}
+	"LinkUsage"
+	{
+		"no"		"Skriv {lime}{1} {2} {default}i {orange}#{3}"
+	}
+	"CopyPasteFromConsole"
+	{
+		"no"		"Du kan også {lime}kopiere{default} fra {orange}konsollen{default} :)"
+	}
+	"CallAdminReportHandledTitle"
+	{
+		"no"		"CallAdmin-rapport blir behandlet!"
+	}
+	"CallAdminReportHandlerName"
+	{
+		"no"		"Behandler:"
+	}
+	"CallAdminReportIDField"
+	{
+		"no"		"Rapport-ID:"
+	}
+	"ServerField"
+	{
+		"no"		"Server: {1}"
+	}
+	"CallAdminReportTitle"
+	{
+		"no"		"Ny CallAdmin-rapport!"
+	}
+	"CONSOLE"
+	{
+		"no"		"KONSOLL"
+	}
+	"SERVER"
+	{
+		"no"		"SERVER"
+	}
+	"ReporterField"
+	{
+		"no"		"Rapporterer:"
+	}
+	"TargetField"
+	{
+		"no"		"Mål:"
+	}
+	"ReasonField"
+	{
+		"no"		"Grunn:"
+	}
+	"BugReportTitle"
+	{
+		"no"		"Ny feilrapport!"
+	}
+	"MapField"
+	{
+		"no"		"Kart:"
+	}
+	"NoReasonSpecified"
+	{
+		"no"		"Ingen grunn oppgitt."
+	}
+	"SourceBansTitle"
+	{
+		"no"		"Ny spiller utestengt fra serveren!"
+	}
+	"AdminField"
+	{
+		"no"		"ADMIN:"
+	}
+	"PlayerField"
+	{
+		"no"		"SPILLER:"
+	}
+	"TEMPORARY"
+	{
+		"no"		"MIDLERTIDIG"
+	}
+	"MINUTE"
+	{
+		"no"		"minutt"
+	}
+	"MINUTES"
+	{
+		"no"		"minutter"
+	}
+	"PERMANENT"
+	{
+		"no"		"PERMANENT"
+	}
+	"LengthField"
+	{
+		"no"		"LENGDE"
+	}
+	"SourceBansReportTitle"
+	{
+		"no"		"Ny rapport!"
+	}
+	"SourceCommsTitle"
+	{
+		"no"		"Ny spiller dempet!"
+	}
+	"MUTE"
+	{
+		"no"		"MUTE"
+	}
+	"GAG"
+	{
+		"no"		"GAG"
+	}
+	"SILENCE"
+	{
+		"no"		"STILLE"
+	}
+	"TypeField"
+	{
+		"no"		"TYPE"
+	}
+	"MustVerify"
+	{
+		"no"		"Du må bekrefte din {lightblue}Discord{default}-konto! Skriv {orange}{1}"
+	}
+	"CommandDoesntExist"
+	{
+		"no"		"<@{1}> Denne kommandoen finnes ikke på serveren!"
+	}
+	"CommandExecuted"
+	{
+		"no"		"<@{1}> Kommando utført."
+	}
+	"AccountDeleted"
+	{
+		"no"		"Konto fjernet fra databasen."
+	}
+	"ConfigReloaded"
+	{
+		"no"		"Discord Utilities konfigurasjon lastet inn på nytt."
+	}
+	"BotRestarted"
+	{
+		"no"		"Discord-bot startet på nytt."
+	}
+	"ClientsRefreshed"
+	{
+		"no"		"Alle tilkoblede spillere ble oppdatert."
+	}
+	"VerificationStarted"
+	{
+		"no"		"Kontobekreftelse startet."
+	}
+	"DatabasePruned"
+	{
+		"no"		"Databaseopprydding utført."
+	}
+	"ChatRelayEnabled"
+	{
+		"no"		"Chat-relay er {green}aktivert{default}."
+	}
+	"ChatRelayDisabled"
+	{
+		"no"		"Chat-relay er {red}deaktivert{default}."
+	}
+	"AdminMenuTitle"
+	{
+		"no"		"Discord Utilities"
+	}
+	"AdminMenuStatus"
+	{
+		"no"		"Vis plugin-status"
+	}
+	"AdminMenuToggleRelay"
+	{
+		"no"		"Chat-relay"
+	}
+	"AdminMenuReload"
+	{
+		"no"		"Last inn konfigurasjon på nytt"
+	}
+	"AdminMenuRestartBot"
+	{
+		"no"		"Start Discord-bot på nytt"
+	}
+	"AdminMenuRefreshClients"
+	{
+		"no"		"Oppdater alle spillere"
+	}
+	"AdminMenuVerifyNow"
+	{
+		"no"		"Bekreft kontoer nå"
+	}
+	"AdminMenuUnlinkPlayer"
+	{
+		"no"		"Koble fra spillerkonto"
+	}
+	"AdminMenuPruneDB"
+	{
+		"no"		"Rydd opp i database"
+	}
+	"AdminMenuNoLinkedPlayers"
+	{
+		"no"		"Ingen koblede spillere pålogget"
+	}
+}

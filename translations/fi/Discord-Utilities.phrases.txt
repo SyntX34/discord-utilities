@@ -1,0 +1,275 @@
+"Phrases"
+{
+	"CurrentMapField"
+	{
+		"fi"		"Nykyinen kartta:"
+	}
+	"PlayersOnlineField"
+	{
+		"fi"		"Pelaajia paikalla:"
+	}
+	"DirectConnectField"
+	{
+		"fi"		"Suora yhdistäminen:"
+	}
+	"ChatRelayFormat"
+	{
+		"fi"		"{orange}{1}{default}: {2}"
+	}
+	"AdminChatRelayFormat"
+	{
+		"fi"		"Ylläpitäjä: {orange}{1}{default}: {2}"
+	}
+	"TryAgainLater"
+	{
+		"fi"		"Odota hetki. Jäsenyystilaasi ei ole vielä haettu."
+	}
+	"DiscordRevoked"
+	{
+		"fi"		"Et ole enää Discord-palvelimellamme, joten jäsenyystilasi on peruttu!"
+	}
+	"DiscordMissingParameters"
+	{
+		"fi"		"<@{1}> Sinun täytyy antaa tunnus tätä komentoa varten!"
+	}
+	"DiscordInvalidID"
+	{
+		"fi"		"<@{1}> Tämä tunnus ei ole kelvollinen, kirjoita {2} pelissä ja yritä uudelleen!"
+	}
+	"DiscordInvalid"
+	{
+		"fi"		"<@{1}> Tällä tunnuksella ei löydy pelaajaa. Varmista että olet palvelimella!"
+	}
+	"DiscordInfo"
+	{
+		"fi"		"<@{1}> Tätä kanavaa käytetään tilin linkittämiseen!\nKäyttö: {2} <vahvistuskoodi>"
+	}
+	"DiscordVerified"
+	{
+		"fi"		"Olet vahvistanut tilisi. ({green}{1}{default})"
+	}
+	"DiscordLinked"
+	{
+		"fi"		"<@{1}> Olet linkittänyt tilisi! ✅"
+	}
+	"DiscordAlreadyLinked"
+	{
+		"fi"		"<@{1}> Tämä Discord-tili on jo linkitetty! ❌"
+	}
+	"ChatRelayPrivateToAdmins"
+	{
+		"fi"		"Yksityisesti ylläpitäjille: "
+	}
+	"ChatRelayAllChat"
+	{
+		"fi"		"Yleinen keskustelu: "
+	}
+	"LinkYourID"
+	{
+		"fi"		"Tunnuksesi: {grey}{1}"
+	}
+	"LinkConnect"
+	{
+		"fi"		"Liity Discord-palvelimellemme:"
+	}
+	"LinkUsage"
+	{
+		"fi"		"Kirjoita {lime}{1} {2} {default}kanavalle {orange}#{3}"
+	}
+	"CopyPasteFromConsole"
+	{
+		"fi"		"Voit myös {lime}kopioida{default} {orange}konsolista{default} :)"
+	}
+	"CallAdminReportHandledTitle"
+	{
+		"fi"		"CallAdmin-ilmoitusta käsitellään!"
+	}
+	"CallAdminReportHandlerName"
+	{
+		"fi"		"Käsittelijä:"
+	}
+	"CallAdminReportIDField"
+	{
+		"fi"		"Ilmoituksen ID:"
+	}
+	"ServerField"
+	{
+		"fi"		"Palvelin: {1}"
+	}
+	"CallAdminReportTitle"
+	{
+		"fi"		"Uusi CallAdmin-ilmoitus!"
+	}
+	"CONSOLE"
+	{
+		"fi"		"KONSOLI"
+	}
+	"SERVER"
+	{
+		"fi"		"PALVELIN"
+	}
+	"ReporterField"
+	{
+		"fi"		"Ilmoittaja:"
+	}
+	"TargetField"
+	{
+		"fi"		"Kohde:"
+	}
+	"ReasonField"
+	{
+		"fi"		"Syy:"
+	}
+	"BugReportTitle"
+	{
+		"fi"		"Uusi virheilmoitus!"
+	}
+	"MapField"
+	{
+		"fi"		"Kartta:"
+	}
+	"NoReasonSpecified"
+	{
+		"fi"		"Syytä ei määritetty."
+	}
+	"SourceBansTitle"
+	{
+		"fi"		"Uusi pelaaja estetty palvelimelta!"
+	}
+	"AdminField"
+	{
+		"fi"		"YLLÄPITÄJÄ:"
+	}
+	"PlayerField"
+	{
+		"fi"		"PELAAJA:"
+	}
+	"TEMPORARY"
+	{
+		"fi"		"VÄLIAIKAINEN"
+	}
+	"MINUTE"
+	{
+		"fi"		"minuutti"
+	}
+	"MINUTES"
+	{
+		"fi"		"minuuttia"
+	}
+	"PERMANENT"
+	{
+		"fi"		"PYSYVÄ"
+	}
+	"LengthField"
+	{
+		"fi"		"KESTO"
+	}
+	"SourceBansReportTitle"
+	{
+		"fi"		"Uusi ilmoitus!"
+	}
+	"SourceCommsTitle"
+	{
+		"fi"		"Uusi pelaaja mykistetty!"
+	}
+	"MUTE"
+	{
+		"fi"		"MUTE"
+	}
+	"GAG"
+	{
+		"fi"		"GAG"
+	}
+	"SILENCE"
+	{
+		"fi"		"HILJENNYS"
+	}
+	"TypeField"
+	{
+		"fi"		"TYYPPI"
+	}
+	"MustVerify"
+	{
+		"fi"		"Sinun täytyy vahvistaa {lightblue}Discord{default}-tilisi! Kirjoita {orange}{1}"
+	}
+	"CommandDoesntExist"
+	{
+		"fi"		"<@{1}> Tätä komentoa ei ole palvelimella!"
+	}
+	"CommandExecuted"
+	{
+		"fi"		"<@{1}> Komento suoritettu."
+	}
+	"AccountDeleted"
+	{
+		"fi"		"Tilin linkitys poistettu tietokannasta."
+	}
+	"ConfigReloaded"
+	{
+		"fi"		"Discord Utilities -asetukset ladattu uudelleen."
+	}
+	"BotRestarted"
+	{
+		"fi"		"Discord-botti käynnistetty uudelleen."
+	}
+	"ClientsRefreshed"
+	{
+		"fi"		"Kaikki yhdistetyt pelaajat päivitetty."
+	}
+	"VerificationStarted"
+	{
+		"fi"		"Tilien tarkistus aloitettu."
+	}
+	"DatabasePruned"
+	{
+		"fi"		"Tietokannan siivous suoritettu."
+	}
+	"ChatRelayEnabled"
+	{
+		"fi"		"Chat-välitys on {green}käytössä{default}."
+	}
+	"ChatRelayDisabled"
+	{
+		"fi"		"Chat-välitys on {red}pois käytöstä{default}."
+	}
+	"AdminMenuTitle"
+	{
+		"fi"		"Discord Utilities"
+	}
+	"AdminMenuStatus"
+	{
+		"fi"		"Näytä lisäosan tila"
+	}
+	"AdminMenuToggleRelay"
+	{
+		"fi"		"Chat-välitys"
+	}
+	"AdminMenuReload"
+	{
+		"fi"		"Lataa asetukset uudelleen"
+	}
+	"AdminMenuRestartBot"
+	{
+		"fi"		"Käynnistä Discord-botti uudelleen"
+	}
+	"AdminMenuRefreshClients"
+	{
+		"fi"		"Päivitä kaikki pelaajat"
+	}
+	"AdminMenuVerifyNow"
+	{
+		"fi"		"Tarkista tilit nyt"
+	}
+	"AdminMenuUnlinkPlayer"
+	{
+		"fi"		"Poista pelaajan linkitys"
+	}
+	"AdminMenuPruneDB"
+	{
+		"fi"		"Siivoa tietokanta"
+	}
+	"AdminMenuNoLinkedPlayers"
+	{
+		"fi"		"Ei linkitettyjä pelaajia paikalla"
+	}
+}

@@ -4,7 +4,9 @@
 #define _bugreport_included
 
 
+#if !defined REASON_MAX_LENGTH
 #define REASON_MAX_LENGTH 128
+#endif
 
 #define COOLDOWN 300  //in seconds (default: 300[5 minutes])
 

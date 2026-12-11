@@ -1,0 +1,275 @@
+"Phrases"
+{
+	"CurrentMapField"
+	{
+		"jp"		"現在のマップ:"
+	}
+	"PlayersOnlineField"
+	{
+		"jp"		"オンラインプレイヤー:"
+	}
+	"DirectConnectField"
+	{
+		"jp"		"直接接続:"
+	}
+	"ChatRelayFormat"
+	{
+		"jp"		"{orange}{1}{default}: {2}"
+	}
+	"AdminChatRelayFormat"
+	{
+		"jp"		"管理者: {orange}{1}{default}: {2}"
+	}
+	"TryAgainLater"
+	{
+		"jp"		"お待ちください。メンバー状態はまだ取得されていません。"
+	}
+	"DiscordRevoked"
+	{
+		"jp"		"Discordサーバーから退出したため、メンバー認証が解除されました！"
+	}
+	"DiscordMissingParameters"
+	{
+		"jp"		"<@{1}> このコマンドにはIDを指定する必要があります！"
+	}
+	"DiscordInvalidID"
+	{
+		"jp"		"<@{1}> このIDは無効です。ゲーム内で {2} と入力してもう一度お試しください！"
+	}
+	"DiscordInvalid"
+	{
+		"jp"		"<@{1}> このIDのプレイヤーが見つかりません。サーバーに接続しているか確認してください！"
+	}
+	"DiscordInfo"
+	{
+		"jp"		"<@{1}> このチャンネルはアカウント連携用です！\n使い方: {2} <認証コード>"
+	}
+	"DiscordVerified"
+	{
+		"jp"		"アカウントを認証しました。({green}{1}{default})"
+	}
+	"DiscordLinked"
+	{
+		"jp"		"<@{1}> アカウントを連携しました！ ✅"
+	}
+	"DiscordAlreadyLinked"
+	{
+		"jp"		"<@{1}> このDiscordアカウントは既に連携されています！ ❌"
+	}
+	"ChatRelayPrivateToAdmins"
+	{
+		"jp"		"管理者へのプライベート: "
+	}
+	"ChatRelayAllChat"
+	{
+		"jp"		"全体チャット: "
+	}
+	"LinkYourID"
+	{
+		"jp"		"あなたのID: {grey}{1}"
+	}
+	"LinkConnect"
+	{
+		"jp"		"Discordサーバーに参加:"
+	}
+	"LinkUsage"
+	{
+		"jp"		"{orange}#{3} {default}で {lime}{1} {2} {default}と入力してください"
+	}
+	"CopyPasteFromConsole"
+	{
+		"jp"		"{orange}コンソール{default}から{lime}コピー＆ペースト{default}もできます :)"
+	}
+	"CallAdminReportHandledTitle"
+	{
+		"jp"		"CallAdminレポートが対応中です！"
+	}
+	"CallAdminReportHandlerName"
+	{
+		"jp"		"対応者:"
+	}
+	"CallAdminReportIDField"
+	{
+		"jp"		"レポートID:"
+	}
+	"ServerField"
+	{
+		"jp"		"サーバー: {1}"
+	}
+	"CallAdminReportTitle"
+	{
+		"jp"		"新しいCallAdminレポート！"
+	}
+	"CONSOLE"
+	{
+		"jp"		"コンソール"
+	}
+	"SERVER"
+	{
+		"jp"		"サーバー"
+	}
+	"ReporterField"
+	{
+		"jp"		"報告者:"
+	}
+	"TargetField"
+	{
+		"jp"		"対象:"
+	}
+	"ReasonField"
+	{
+		"jp"		"理由:"
+	}
+	"BugReportTitle"
+	{
+		"jp"		"新しいバグ報告！"
+	}
+	"MapField"
+	{
+		"jp"		"マップ:"
+	}
+	"NoReasonSpecified"
+	{
+		"jp"		"理由は指定されていません。"
+	}
+	"SourceBansTitle"
+	{
+		"jp"		"プレイヤーがサーバーからBANされました！"
+	}
+	"AdminField"
+	{
+		"jp"		"管理者:"
+	}
+	"PlayerField"
+	{
+		"jp"		"プレイヤー:"
+	}
+	"TEMPORARY"
+	{
+		"jp"		"一時的"
+	}
+	"MINUTE"
+	{
+		"jp"		"分"
+	}
+	"MINUTES"
+	{
+		"jp"		"分"
+	}
+	"PERMANENT"
+	{
+		"jp"		"永久"
+	}
+	"LengthField"
+	{
+		"jp"		"期間"
+	}
+	"SourceBansReportTitle"
+	{
+		"jp"		"新しいレポート！"
+	}
+	"SourceCommsTitle"
+	{
+		"jp"		"プレイヤーがコミュニケーション制限されました！"
+	}
+	"MUTE"
+	{
+		"jp"		"ミュート"
+	}
+	"GAG"
+	{
+		"jp"		"チャット禁止"
+	}
+	"SILENCE"
+	{
+		"jp"		"完全ミュート"
+	}
+	"TypeField"
+	{
+		"jp"		"種類"
+	}
+	"MustVerify"
+	{
+		"jp"		"{lightblue}Discord{default}アカウントを認証する必要があります！ {orange}{1} と入力してください"
+	}
+	"CommandDoesntExist"
+	{
+		"jp"		"<@{1}> そのコマンドはサーバーに存在しません！"
+	}
+	"CommandExecuted"
+	{
+		"jp"		"<@{1}> コマンドを実行しました。"
+	}
+	"AccountDeleted"
+	{
+		"jp"		"データベースからアカウント連携を解除しました。"
+	}
+	"ConfigReloaded"
+	{
+		"jp"		"Discord Utilitiesの設定を再読み込みしました。"
+	}
+	"BotRestarted"
+	{
+		"jp"		"Discordボットを再起動しました。"
+	}
+	"ClientsRefreshed"
+	{
+		"jp"		"接続中の全プレイヤーを更新しました。"
+	}
+	"VerificationStarted"
+	{
+		"jp"		"アカウント認証チェックを開始しました。"
+	}
+	"DatabasePruned"
+	{
+		"jp"		"データベースのクリーンアップを実行しました。"
+	}
+	"ChatRelayEnabled"
+	{
+		"jp"		"チャットリレーを{green}有効{default}にしました。"
+	}
+	"ChatRelayDisabled"
+	{
+		"jp"		"チャットリレーを{red}無効{default}にしました。"
+	}
+	"AdminMenuTitle"
+	{
+		"jp"		"Discord Utilities"
+	}
+	"AdminMenuStatus"
+	{
+		"jp"		"プラグイン状態を表示"
+	}
+	"AdminMenuToggleRelay"
+	{
+		"jp"		"チャットリレー"
+	}
+	"AdminMenuReload"
+	{
+		"jp"		"設定を再読み込み"
+	}
+	"AdminMenuRestartBot"
+	{
+		"jp"		"Discordボットを再起動"
+	}
+	"AdminMenuRefreshClients"
+	{
+		"jp"		"全プレイヤーを更新"
+	}
+	"AdminMenuVerifyNow"
+	{
+		"jp"		"今すぐアカウント確認"
+	}
+	"AdminMenuUnlinkPlayer"
+	{
+		"jp"		"プレイヤーの連携を解除"
+	}
+	"AdminMenuPruneDB"
+	{
+		"jp"		"データベースを整理"
+	}
+	"AdminMenuNoLinkedPlayers"
+	{
+		"jp"		"連携済みのオンラインプレイヤーはいません"
+	}
+}

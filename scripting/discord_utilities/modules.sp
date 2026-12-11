@@ -7,7 +7,7 @@ public Action Timer_DisplayMapNotification(Handle timer, DataPack pack)
 	GetLastMap(PrevMap, sizeof(PrevMap));
 	if(strcmp(PrevMap, map) == 0)
 	{
-		return;
+		return Plugin_Stop;
 	}
 	DiscordWebHook hook = new DiscordWebHook( g_sMap_Webhook );
 	hook.SlackMode = true;
@@ -55,6 +55,7 @@ public Action Timer_DisplayMapNotification(Handle timer, DataPack pack)
 	hook.Send();
 	delete hook;
 	UpdateLastMap();
+	return Plugin_Stop;
 }
 
 public void CallAdmin_OnReportHandled(int client, int id)
@@ -206,7 +207,7 @@ public void CallAdmin_OnReportPost(int client, int target, const char[] reason)
 	
 	char buffer[512], trans[64];
 	Format( trans, sizeof( trans ), "%T", "CallAdminReportTitle", LANG_SERVER);
-	embed.SetTitle( buffer );
+	embed.SetTitle( trans );
 	
 	if (client != REPORTER_CONSOLE)
 	{
@@ -319,7 +320,7 @@ public void BugReport_OnReportPost(int client, const char[] map, const char[] re
 	
 	char buffer[512], trans[64];
 	Format( trans, sizeof( trans ), "%T", "BugReportTitle", LANG_SERVER);
-	embed.SetTitle( buffer );
+	embed.SetTitle( trans );
 	
 	if (client != REPORTER_CONSOLE)
 	{
@@ -1139,7 +1140,7 @@ public void MAOnClientMuted(int admin, int target, char[] sIp, char[] sSteamID, 
 public void ExecuteAdminCommands(DiscordBot bawt, DiscordChannel channel, DiscordMessage discordmessage)
 {
 	DiscordUser author = discordmessage.GetAuthor();
-	if(author.IsBot()) 
+	if (author == null || author.IsBot())
 	{
 		delete author;
 		return;
@@ -1147,50 +1148,72 @@ public void ExecuteAdminCommands(DiscordBot bawt, DiscordChannel channel, Discor
 
 	char szReply[256];
 	char message[512];
-	char userID[20], userName[32], discriminator[6];
+	char userID[DISCORD_ID_LENGTH];
 	discordmessage.GetContent(message, sizeof(message));
-	author.GetUsername(userName, sizeof(userName));
-	author.GetDiscriminator(discriminator, sizeof(discriminator));
 	author.GetID(userID, sizeof(userID));
 	delete author;
-	
-	char sCommandBits[MAX_ARGUMENTS][256];
-	ExplodeString(message, " ", sCommandBits, sizeof(sCommandBits), sizeof(sCommandBits[]));
-	
-	if(!CommandExists(sCommandBits[0]))
+
+	TrimString(message);
+	if (message[0] == '\0')
 	{
-		Format(szReply, sizeof(szReply), "%T", "CommandDoesntExist", LANG_SERVER, userID);
-		Bot.SendMessage(channel, szReply);
 		return;
 	}
-	
-	ServerCommand(message);
-	Format(szReply, sizeof(szReply), "%T", "CommandExecuted", LANG_SERVER, userID);
-	Bot.SendMessage(channel, szReply);
+
+	char sCommandBits[MAX_ARGUMENTS][256];
+	ExplodeString(message, " ", sCommandBits, sizeof(sCommandBits), sizeof(sCommandBits[]));
+
+	if (!CommandExists(sCommandBits[0]))
+	{
+		FormatEx(szReply, sizeof(szReply), "%T", "CommandDoesntExist", LANG_SERVER, userID);
+		if (g_hBot != null)
+		{
+			g_hBot.SendMessage(channel, szReply);
+		}
+		return;
+	}
+
+	ServerCommand("%s", message);
+	FormatEx(szReply, sizeof(szReply), "%T", "CommandExecuted", LANG_SERVER, userID);
+	if (g_hBot != null)
+	{
+		g_hBot.SendMessage(channel, szReply);
+	}
 }
 
 public void AdminChatRelayReceived(DiscordBot bawt, DiscordChannel channel, DiscordMessage discordmessage)
 {
-	if((g_sAdminChatRelay_Mode[0] == '0' && g_sAdminChatRelay_Mode[1] == '\0') || (g_sAdminChatRelay_Mode[0] != '\0' && g_sAdminChatRelay_Mode[0] != '0' && g_sAdminChatRelay_Mode[1] != '\0'))
+	if (!g_bChatRelayEnabled)
+	{
+		return;
+	}
+	if ((g_sAdminChatRelay_Mode[0] == '0' && g_sAdminChatRelay_Mode[1] == '\0') || (g_sAdminChatRelay_Mode[0] != '\0' && g_sAdminChatRelay_Mode[0] != '0' && g_sAdminChatRelay_Mode[1] != '\0'))
 	{
 		return;
 	}
 	DiscordUser author = discordmessage.GetAuthor();
-	if(author.IsBot()) 
+	if (author == null || author.IsBot())
 	{
 		delete author;
 		return;
 	}
 
 	char message[512];
-	char userName[32], discriminator[6];
+	char userName[64], discriminator[8], authorDisplay[80];
 	discordmessage.GetContent(message, sizeof(message));
 	author.GetUsername(userName, sizeof(userName));
 	author.GetDiscriminator(discriminator, sizeof(discriminator));
 	delete author;
 
+	TrimString(message);
+	if (message[0] == '\0')
+	{
+		return;
+	}
+
+	FormatDiscordAuthor(userName, discriminator, authorDisplay, sizeof(authorDisplay));
+
 	char sFlag[5];
-	if(g_sAdminChatRelay_Mode[0] == '0' && g_sAdminChatRelay_Mode[1] != '\0')
+	if (g_sAdminChatRelay_Mode[0] == '0' && g_sAdminChatRelay_Mode[1] != '\0')
 	{
 		sFlag[0] = g_sAdminChatRelay_Mode[1];
 	}
@@ -1198,35 +1221,50 @@ public void AdminChatRelayReceived(DiscordBot bawt, DiscordChannel channel, Disc
 	{
 		sFlag[0] = g_sAdminChatRelay_Mode[0];
 	}
-	for(int i = 1; i <= MaxClients; i++) if(IsClientInGame(i) && !IsFakeClient(i) && CheckAdminFlags(i, ReadFlagString(sFlag)))
+	int iFlag = ReadFlagString(sFlag);
+	for (int i = 1; i <= MaxClients; i++)
 	{
-		CPrintToChat(i, "%s %T", g_sDiscordPrefix, "AdminChatRelayFormat", i, userName, discriminator, message);
+		if (IsClientInGame(i) && !IsFakeClient(i) && CheckAdminFlags(i, iFlag))
+		{
+			CPrintToChat(i, "%s %T", g_sDiscordPrefix, "AdminChatRelayFormat", i, authorDisplay, message);
+		}
 	}
 }
 
 public void ChatRelayReceived(DiscordBot bawt, DiscordChannel channel, DiscordMessage discordmessage)
 {
+	if (!g_bChatRelayEnabled)
+	{
+		return;
+	}
 	DiscordUser author = discordmessage.GetAuthor();
-	if(author.IsBot()) 
+	if (author == null || author.IsBot())
 	{
 		delete author;
 		return;
 	}
 
 	char message[512];
-	char userName[32], discriminator[6];
+	char userName[64], discriminator[8], authorDisplay[80];
 	discordmessage.GetContent(message, sizeof(message));
 	author.GetUsername(userName, sizeof(userName));
 	author.GetDiscriminator(discriminator, sizeof(discriminator));
 	delete author;
 
-	CPrintToChatAll("%s %T", g_sDiscordPrefix, "ChatRelayFormat", LANG_SERVER, userName, discriminator, message);
+	TrimString(message);
+	if (message[0] == '\0')
+	{
+		return;
+	}
+
+	FormatDiscordAuthor(userName, discriminator, authorDisplay, sizeof(authorDisplay));
+	CPrintToChatAll("%s %T", g_sDiscordPrefix, "ChatRelayFormat", LANG_SERVER, authorDisplay, message);
 }
 
 public void OnMessageReceived(DiscordBot bawt, DiscordChannel channel, DiscordMessage discordmessage)
 {
 	DiscordUser author = discordmessage.GetAuthor();
-	if(author.IsBot()) 
+	if (author == null || author.IsBot())
 	{
 		delete author;
 		return;
@@ -1235,7 +1273,7 @@ public void OnMessageReceived(DiscordBot bawt, DiscordChannel channel, DiscordMe
 	char szValues[2][99];
 	char szReply[512];
 	char message[512];
-	char userID[20], userName[32], discriminator[6];
+	char userID[DISCORD_ID_LENGTH], userName[64], discriminator[8];
 
 	discordmessage.GetContent(message, sizeof(message));
 	author.GetUsername(userName, sizeof(userName));
@@ -1243,86 +1281,87 @@ public void OnMessageReceived(DiscordBot bawt, DiscordChannel channel, DiscordMe
 	author.GetID(userID, sizeof(userID));
 	delete author;
 
-	int retrieved1 = ExplodeString(message, " ", szValues, sizeof(szValues), sizeof(szValues[]));	
+	int retrieved1 = ExplodeString(message, " ", szValues, sizeof(szValues), sizeof(szValues[]));
 	TrimString(szValues[1]);
-	
+
 	char _szValues[3][75];
 	int retrieved2 = ExplodeString(szValues[1], "-", _szValues, sizeof(_szValues), sizeof(_szValues[]));
 
 	bool bIsPrimary = g_cPrimaryServer.BoolValue;
 
-	if(StrEqual(szValues[0], g_sLinkCommand))
+	if (StrEqual(szValues[0], g_sLinkCommand))
 	{
 		if (retrieved1 < 2)
 		{
-			//Prevent multiple replies, only allow the primary server to respond
-			if (bIsPrimary)
+			if (bIsPrimary && g_hBot != null)
 			{
-				Format(szReply, sizeof(szReply), "%T", "DiscordMissingParameters", LANG_SERVER, userID);
-				Bot.SendMessage(channel, szReply);
+				FormatEx(szReply, sizeof(szReply), "%T", "DiscordMissingParameters", LANG_SERVER, userID);
+				g_hBot.SendMessage(channel, szReply);
 				DU_DeleteMessageID(discordmessage);
 			}
 			return;
 		}
 		else if (retrieved2 != 3)
 		{
-			if (bIsPrimary)
+			if (bIsPrimary && g_hBot != null)
 			{
-				Format(szReply, sizeof(szReply), "%T", "DiscordInvalidID", LANG_SERVER, userID, g_sViewIDCommand);
-				Bot.SendMessage(channel, szReply);
+				FormatEx(szReply, sizeof(szReply), "%T", "DiscordInvalidID", LANG_SERVER, userID, g_sViewIDCommand);
+				g_hBot.SendMessage(channel, szReply);
 				DU_DeleteMessageID(discordmessage);
 			}
 			return;
 		}
-		
-		if(StringToInt(_szValues[0]) != g_cServerID.IntValue)
+
+		if (StringToInt(_szValues[0]) != g_cServerID.IntValue)
 		{
-			return; //Prevent multiple replies from the bot (for e.g. the plugin is installed on more than 1 server and they're using the same bot & channel)
+			return;
 		}
 
 		int client = GetClientFromUniqueCode(szValues[1]);
-		if(client <= 0)
+		if (client <= 0)
 		{
-			Format(szReply, sizeof(szReply), "%T", "DiscordInvalid", LANG_SERVER, userID);
-			Bot.SendMessage(channel, szReply);
+			if (g_hBot != null)
+			{
+				FormatEx(szReply, sizeof(szReply), "%T", "DiscordInvalid", LANG_SERVER, userID);
+				g_hBot.SendMessage(channel, szReply);
+			}
 		}
 		else if (!g_bMember[client])
 		{
+			if (g_hDB == null)
+			{
+				return;
+			}
+
 			DataPack datapack = new DataPack();
-			datapack.WriteCell(client);
+			datapack.WriteCell(GetClientUserId(client));
 			datapack.WriteString(userID);
 			datapack.WriteString(userName);
 			datapack.WriteString(discriminator);
-			//datapack.WriteString(messageID);
 
 			char szSteamId[32];
 			GetClientAuthId(client, AuthId_Steam2, szSteamId, sizeof(szSteamId));
 
-			char Query[512];
-			g_hDB.Format(Query, sizeof(Query), "SELECT userid FROM %s WHERE steamid = '%s'", g_sTableName, szSteamId);
-			g_hDB.Query(SQLQuery_CheckUserData, Query, datapack);
-			
-			//Security addition - renew unique code in case another user copies it before query returns (?)
+			char sQuery[512];
+			g_hDB.Format(sQuery, sizeof(sQuery), "SELECT userid FROM %s WHERE steamid = '%s'", g_sTableName, szSteamId);
+			g_hDB.Query(SQLQuery_CheckUserData, sQuery, datapack);
+
+			/* Rotate unique code immediately after submission */
 			GetClientAuthId(client, AuthId_SteamID64, szSteamId, sizeof(szSteamId));
 			int uniqueNum = GetRandomInt(100000, 999999);
-			Format(g_sUniqueCode[client], sizeof(g_sUniqueCode), "%i-%i-%s", g_cServerID.IntValue, uniqueNum, szSteamId);
-
-			return; //Dont delete this message so user has positive confirmation
+			FormatEx(g_sUniqueCode[client], sizeof(g_sUniqueCode[]), "%i-%i-%s", g_cServerID.IntValue, uniqueNum, szSteamId);
+			return;
 		}
-		else
+		else if (g_hBot != null)
 		{
-			//Don't bother querying the DB if user is already a member
-			Format(szReply, sizeof(szReply), "%T", "DiscordAlreadyLinked", LANG_SERVER, userID);
-			Bot.SendMessage(channel, szReply);
+			FormatEx(szReply, sizeof(szReply), "%T", "DiscordAlreadyLinked", LANG_SERVER, userID);
+			g_hBot.SendMessage(channel, szReply);
 		}
 	}
-	else
+	else if (bIsPrimary && g_hBot != null)
 	{
-		if (bIsPrimary)
-		{
-			Format(szReply, sizeof(szReply), "%T", "DiscordInfo", LANG_SERVER, userID, g_sLinkCommand);
-			Bot.SendMessage(channel, szReply);
-		}
+		FormatEx(szReply, sizeof(szReply), "%T", "DiscordInfo", LANG_SERVER, userID, g_sLinkCommand);
+		g_hBot.SendMessage(channel, szReply);
 	}
 	DU_DeleteMessageID(discordmessage);
 }

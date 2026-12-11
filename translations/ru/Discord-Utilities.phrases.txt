@@ -1,0 +1,275 @@
+"Phrases"
+{
+	"CurrentMapField"
+	{
+		"ru"		"Текущая карта:"
+	}
+	"PlayersOnlineField"
+	{
+		"ru"		"Игроки онлайн:"
+	}
+	"DirectConnectField"
+	{
+		"ru"		"Прямое подключение:"
+	}
+	"ChatRelayFormat"
+	{
+		"ru"		"{orange}{1}{default}: {2}"
+	}
+	"AdminChatRelayFormat"
+	{
+		"ru"		"Админ: {orange}{1}{default}: {2}"
+	}
+	"TryAgainLater"
+	{
+		"ru"		"Пожалуйста, подождите. Ваш статус участника ещё не получен."
+	}
+	"DiscordRevoked"
+	{
+		"ru"		"Вы больше не состоите на нашем сервере Discord, поэтому ваш статус участника был отозван!"
+	}
+	"DiscordMissingParameters"
+	{
+		"ru"		"<@{1}> Вам необходимо указать идентификатор для этой команды!"
+	}
+	"DiscordInvalidID"
+	{
+		"ru"		"<@{1}> Этот идентификатор недействителен, введите в игре {2} и повторите попытку!"
+	}
+	"DiscordInvalid"
+	{
+		"ru"		"<@{1}> Нет игрока с таким идентификатором, убедитесь, что вы подключены к игровому серверу!"
+	}
+	"DiscordInfo"
+	{
+		"ru"		"<@{1}> Этот канал используется для привязки аккаунта!\nИспользование: {2} <код подтверждения>"
+	}
+	"DiscordVerified"
+	{
+		"ru"		"Вы подтвердили свой аккаунт. ({green}{1}{default})"
+	}
+	"DiscordLinked"
+	{
+		"ru"		"<@{1}> Вы успешно связали свой аккаунт! ✅"
+	}
+	"DiscordAlreadyLinked"
+	{
+		"ru"		"<@{1}> Эта учетная запись Discord уже связана! ❌"
+	}
+	"ChatRelayPrivateToAdmins"
+	{
+		"ru"		"Приват для администраторов: "
+	}
+	"ChatRelayAllChat"
+	{
+		"ru"		"Общий чат: "
+	}
+	"LinkYourID"
+	{
+		"ru"		"Ваш ID: {grey}{1}"
+	}
+	"LinkConnect"
+	{
+		"ru"		"Присоединяйтесь к нашему Discord-серверу:"
+	}
+	"LinkUsage"
+	{
+		"ru"		"Введите {lime}{1} {2} {default}в канале {orange}#{3}"
+	}
+	"CopyPasteFromConsole"
+	{
+		"ru"		"Вы также можете {lime}скопировать{default} из {orange}консоли{default} :)"
+	}
+	"CallAdminReportHandledTitle"
+	{
+		"ru"		"Репорт CallAdmin обрабатывается!"
+	}
+	"CallAdminReportHandlerName"
+	{
+		"ru"		"Администратор:"
+	}
+	"CallAdminReportIDField"
+	{
+		"ru"		"ID репорта:"
+	}
+	"ServerField"
+	{
+		"ru"		"Сервер: {1}"
+	}
+	"CallAdminReportTitle"
+	{
+		"ru"		"Новый репорт CallAdmin!"
+	}
+	"CONSOLE"
+	{
+		"ru"		"КОНСОЛЬ"
+	}
+	"SERVER"
+	{
+		"ru"		"СЕРВЕР"
+	}
+	"ReporterField"
+	{
+		"ru"		"Отправитель:"
+	}
+	"TargetField"
+	{
+		"ru"		"Цель:"
+	}
+	"ReasonField"
+	{
+		"ru"		"Причина:"
+	}
+	"BugReportTitle"
+	{
+		"ru"		"Новый баг-репорт!"
+	}
+	"MapField"
+	{
+		"ru"		"Карта:"
+	}
+	"NoReasonSpecified"
+	{
+		"ru"		"Причина не указана."
+	}
+	"SourceBansTitle"
+	{
+		"ru"		"Новый бан на сервере!"
+	}
+	"AdminField"
+	{
+		"ru"		"АДМИН:"
+	}
+	"PlayerField"
+	{
+		"ru"		"ИГРОК:"
+	}
+	"TEMPORARY"
+	{
+		"ru"		"ВРЕМЕННЫЙ"
+	}
+	"MINUTE"
+	{
+		"ru"		"минута"
+	}
+	"MINUTES"
+	{
+		"ru"		"минут"
+	}
+	"PERMANENT"
+	{
+		"ru"		"НАВСЕГДА"
+	}
+	"LengthField"
+	{
+		"ru"		"ДЛИТЕЛЬНОСТЬ"
+	}
+	"SourceBansReportTitle"
+	{
+		"ru"		"Новый репорт!"
+	}
+	"SourceCommsTitle"
+	{
+		"ru"		"Новая блокировка чата/голоса!"
+	}
+	"MUTE"
+	{
+		"ru"		"МУТ"
+	}
+	"GAG"
+	{
+		"ru"		"ГАГ"
+	}
+	"SILENCE"
+	{
+		"ru"		"ТИШИНА"
+	}
+	"TypeField"
+	{
+		"ru"		"ТИП"
+	}
+	"MustVerify"
+	{
+		"ru"		"Вы должны подтвердить свой аккаунт {lightblue}Discord{default}! Введите {orange}{1}"
+	}
+	"CommandDoesntExist"
+	{
+		"ru"		"<@{1}> Такой команды не существует на сервере!"
+	}
+	"CommandExecuted"
+	{
+		"ru"		"<@{1}> Команда успешно выполнена."
+	}
+	"AccountDeleted"
+	{
+		"ru"		"Аккаунт успешно отвязан от базы данных."
+	}
+	"ConfigReloaded"
+	{
+		"ru"		"Конфигурация Discord Utilities перезагружена."
+	}
+	"BotRestarted"
+	{
+		"ru"		"Discord-бот перезапущен."
+	}
+	"ClientsRefreshed"
+	{
+		"ru"		"Все подключенные игроки обновлены."
+	}
+	"VerificationStarted"
+	{
+		"ru"		"Проверка аккаунтов запущена."
+	}
+	"DatabasePruned"
+	{
+		"ru"		"Очистка базы данных выполнена."
+	}
+	"ChatRelayEnabled"
+	{
+		"ru"		"Ретрансляция чата {green}включена{default}."
+	}
+	"ChatRelayDisabled"
+	{
+		"ru"		"Ретрансляция чата {red}выключена{default}."
+	}
+	"AdminMenuTitle"
+	{
+		"ru"		"Discord Utilities"
+	}
+	"AdminMenuStatus"
+	{
+		"ru"		"Статус плагина"
+	}
+	"AdminMenuToggleRelay"
+	{
+		"ru"		"Ретрансляция чата"
+	}
+	"AdminMenuReload"
+	{
+		"ru"		"Перезагрузить конфиг"
+	}
+	"AdminMenuRestartBot"
+	{
+		"ru"		"Перезапустить Discord-бота"
+	}
+	"AdminMenuRefreshClients"
+	{
+		"ru"		"Обновить всех игроков"
+	}
+	"AdminMenuVerifyNow"
+	{
+		"ru"		"Проверить аккаунты сейчас"
+	}
+	"AdminMenuUnlinkPlayer"
+	{
+		"ru"		"Отвязать аккаунт игрока"
+	}
+	"AdminMenuPruneDB"
+	{
+		"ru"		"Очистить базу данных"
+	}
+	"AdminMenuNoLinkedPlayers"
+	{
+		"ru"		"Нет привязанных игроков онлайн"
+	}
+}

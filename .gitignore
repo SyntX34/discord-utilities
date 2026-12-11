@@ -1,0 +1,31 @@
+# Compiled SourceMod binaries
+*.smx
+plugins/
+
+# Build & CI temporary directories
+sm_compiler/
+deps_inc/
+release_artifacts/
+*.tar.gz
+*.zip
+*.7z
+changelog.md
+
+# Runtime configs & logs (may contain tokens/keys)
+cfg/
+logs/
+*.log
+*.sq3
+*.sqlite
+*.db
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+.vscode/*
+!.vscode/settings.json

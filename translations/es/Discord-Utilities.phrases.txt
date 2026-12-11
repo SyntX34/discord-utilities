@@ -1,0 +1,275 @@
+"Phrases"
+{
+	"CurrentMapField"
+	{
+		"es"		"Mapa actual:"
+	}
+	"PlayersOnlineField"
+	{
+		"es"		"Jugadores en línea:"
+	}
+	"DirectConnectField"
+	{
+		"es"		"Conexión directa:"
+	}
+	"ChatRelayFormat"
+	{
+		"es"		"{orange}{1}{default}: {2}"
+	}
+	"AdminChatRelayFormat"
+	{
+		"es"		"Admin: {orange}{1}{default}: {2}"
+	}
+	"TryAgainLater"
+	{
+		"es"		"Por favor espera. Tu estado de miembro aún no se ha obtenido."
+	}
+	"DiscordRevoked"
+	{
+		"es"		"Ya no estás en nuestro servidor de Discord, ¡así que tu estado de miembro ha sido revocado!"
+	}
+	"DiscordMissingParameters"
+	{
+		"es"		"<@{1}> ¡Debes proporcionar un ID para este comando!"
+	}
+	"DiscordInvalidID"
+	{
+		"es"		"<@{1}> Este ID no es válido, escribe {2} en el juego e inténtalo de nuevo!"
+	}
+	"DiscordInvalid"
+	{
+		"es"		"<@{1}> No hay ningún jugador con este ID, ¡asegúrate de estar conectado al servidor!"
+	}
+	"DiscordInfo"
+	{
+		"es"		"<@{1}> ¡Este canal se usa para vincular cuentas!\nUso: {2} <código de verificación>"
+	}
+	"DiscordVerified"
+	{
+		"es"		"Has verificado tu cuenta. ({green}{1}{default})"
+	}
+	"DiscordLinked"
+	{
+		"es"		"<@{1}> ¡Has vinculado tu cuenta! ✅"
+	}
+	"DiscordAlreadyLinked"
+	{
+		"es"		"<@{1}> ¡Esta cuenta de Discord ya está vinculada! ❌"
+	}
+	"ChatRelayPrivateToAdmins"
+	{
+		"es"		"Privado para admins: "
+	}
+	"ChatRelayAllChat"
+	{
+		"es"		"Chat general: "
+	}
+	"LinkYourID"
+	{
+		"es"		"Tu ID: {grey}{1}"
+	}
+	"LinkConnect"
+	{
+		"es"		"Únete a nuestro servidor de Discord:"
+	}
+	"LinkUsage"
+	{
+		"es"		"Escribe {lime}{1} {2} {default}en {orange}#{3}"
+	}
+	"CopyPasteFromConsole"
+	{
+		"es"		"También puedes {lime}copiar y pegar{default} desde la {orange}consola{default} :)"
+	}
+	"CallAdminReportHandledTitle"
+	{
+		"es"		"¡El reporte de CallAdmin está siendo atendido!"
+	}
+	"CallAdminReportHandlerName"
+	{
+		"es"		"Atendido por:"
+	}
+	"CallAdminReportIDField"
+	{
+		"es"		"ID de reporte:"
+	}
+	"ServerField"
+	{
+		"es"		"Servidor: {1}"
+	}
+	"CallAdminReportTitle"
+	{
+		"es"		"¡Nuevo reporte de CallAdmin!"
+	}
+	"CONSOLE"
+	{
+		"es"		"CONSOLA"
+	}
+	"SERVER"
+	{
+		"es"		"SERVIDOR"
+	}
+	"ReporterField"
+	{
+		"es"		"Reportante:"
+	}
+	"TargetField"
+	{
+		"es"		"Objetivo:"
+	}
+	"ReasonField"
+	{
+		"es"		"Razón:"
+	}
+	"BugReportTitle"
+	{
+		"es"		"¡Nuevo reporte de error!"
+	}
+	"MapField"
+	{
+		"es"		"Mapa:"
+	}
+	"NoReasonSpecified"
+	{
+		"es"		"No se especificó razón."
+	}
+	"SourceBansTitle"
+	{
+		"es"		"¡Nuevo jugador baneado del servidor!"
+	}
+	"AdminField"
+	{
+		"es"		"ADMIN:"
+	}
+	"PlayerField"
+	{
+		"es"		"JUGADOR:"
+	}
+	"TEMPORARY"
+	{
+		"es"		"TEMPORAL"
+	}
+	"MINUTE"
+	{
+		"es"		"minuto"
+	}
+	"MINUTES"
+	{
+		"es"		"minutos"
+	}
+	"PERMANENT"
+	{
+		"es"		"PERMANENTE"
+	}
+	"LengthField"
+	{
+		"es"		"DURACIÓN"
+	}
+	"SourceBansReportTitle"
+	{
+		"es"		"¡Nuevo reporte!"
+	}
+	"SourceCommsTitle"
+	{
+		"es"		"¡Nuevo jugador silenciado!"
+	}
+	"MUTE"
+	{
+		"es"		"MUTE"
+	}
+	"GAG"
+	{
+		"es"		"GAG"
+	}
+	"SILENCE"
+	{
+		"es"		"SILENCIO"
+	}
+	"TypeField"
+	{
+		"es"		"TIPO"
+	}
+	"MustVerify"
+	{
+		"es"		"¡Debes verificar tu cuenta de {lightblue}Discord{default}! Escribe {orange}{1}"
+	}
+	"CommandDoesntExist"
+	{
+		"es"		"<@{1}> ¡Ese comando no existe en el servidor!"
+	}
+	"CommandExecuted"
+	{
+		"es"		"<@{1}> Comando ejecutado correctamente."
+	}
+	"AccountDeleted"
+	{
+		"es"		"Cuenta desvinculada de la base de datos correctamente."
+	}
+	"ConfigReloaded"
+	{
+		"es"		"Configuración de Discord Utilities recargada."
+	}
+	"BotRestarted"
+	{
+		"es"		"Bot de Discord reiniciado."
+	}
+	"ClientsRefreshed"
+	{
+		"es"		"Todos los jugadores conectados fueron actualizados."
+	}
+	"VerificationStarted"
+	{
+		"es"		"Verificación de cuentas iniciada."
+	}
+	"DatabasePruned"
+	{
+		"es"		"Limpieza de base de datos ejecutada."
+	}
+	"ChatRelayEnabled"
+	{
+		"es"		"El chat relay ha sido {green}activado{default}."
+	}
+	"ChatRelayDisabled"
+	{
+		"es"		"El chat relay ha sido {red}desactivado{default}."
+	}
+	"AdminMenuTitle"
+	{
+		"es"		"Discord Utilities"
+	}
+	"AdminMenuStatus"
+	{
+		"es"		"Ver estado del plugin"
+	}
+	"AdminMenuToggleRelay"
+	{
+		"es"		"Chat Relay"
+	}
+	"AdminMenuReload"
+	{
+		"es"		"Recargar configuración"
+	}
+	"AdminMenuRestartBot"
+	{
+		"es"		"Reiniciar bot de Discord"
+	}
+	"AdminMenuRefreshClients"
+	{
+		"es"		"Actualizar jugadores"
+	}
+	"AdminMenuVerifyNow"
+	{
+		"es"		"Verificar cuentas ahora"
+	}
+	"AdminMenuUnlinkPlayer"
+	{
+		"es"		"Desvincular cuenta de jugador"
+	}
+	"AdminMenuPruneDB"
+	{
+		"es"		"Limpiar base de datos"
+	}
+	"AdminMenuNoLinkedPlayers"
+	{
+		"es"		"No hay jugadores vinculados en línea"
+	}
+}
