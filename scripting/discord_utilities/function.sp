@@ -559,36 +559,28 @@ stock int GetRealConnectedPlayers()
 
 stock void RemoveColors(char[] text, int size)
 {
-	if (g_bShavit)
+	for (int i = 0; i < sizeof(C_Tag); i++)
 	{
-		for (int i = 0; i < sizeof(gS_GlobalColorNames); i++)
-		{
-			ReplaceString(text, size, gS_GlobalColorNames[i], "");
-		}
-		for (int i = 0; i < sizeof(gS_GlobalColors); i++)
-		{
-			ReplaceString(text, size, gS_GlobalColors[i], "");
-		}
-		for (int i = 0; i < sizeof(gS_CSGOColorNames); i++)
-		{
-			ReplaceString(text, size, gS_CSGOColorNames[i], "");
-		}
-		for (int i = 0; i < sizeof(gS_CSGOColors); i++)
-		{
-			ReplaceString(text, size, gS_CSGOColors[i], "");
-		}
+		ReplaceString(text, size, C_Tag[i], "");
 	}
-	else
+	for (int i = 0; i < sizeof(C_TagCode); i++)
 	{
-		for (int i = 0; i < sizeof(C_Tag); i++)
-		{
-			ReplaceString(text, size, C_Tag[i], "");
-		}
-		for (int i = 0; i < sizeof(C_TagCode); i++)
-		{
-			ReplaceString(text, size, C_TagCode[i], "");
-		}
+		ReplaceString(text, size, C_TagCode[i], "");
 	}
+
+	/* Strip raw Source/CS:GO color control bytes (0x01..0x10) */
+	int writePos = 0;
+	int len = strlen(text);
+	for (int i = 0; i < len; i++)
+	{
+		int c = view_as<int>(text[i]) & 0xFF;
+		if (c >= 0x01 && c <= 0x10)
+		{
+			continue;
+		}
+		text[writePos++] = text[i];
+	}
+	text[writePos] = '\0';
 }
 
 void CreateCvars()

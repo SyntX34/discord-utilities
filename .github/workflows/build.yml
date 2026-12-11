@@ -101,14 +101,6 @@ jobs:
           find tmp_calladmin -name "calladmin.inc" -exec cp {} deps_inc/ \;
           rm -rf tmp_calladmin
 
-          # Shavit bhoptimer
-          git clone --depth 1 https://github.com/shavitush/bhoptimer.git tmp_shavit
-          find tmp_shavit -path "*/include/*" -type f -name "*.inc" -exec cp --parents {} deps_inc/ \; 2>/dev/null || true
-          if [ -d "tmp_shavit/addons/sourcemod/scripting/include" ]; then
-            cp -r tmp_shavit/addons/sourcemod/scripting/include/* deps_inc/
-          fi
-          rm -rf tmp_shavit
-
           # MaterialAdmin
           git clone --depth 1 https://github.com/SB-MaterialAdmin/NewServer.git tmp_ma
           find tmp_ma -name "materialadmin.inc" -exec cp {} deps_inc/ \;

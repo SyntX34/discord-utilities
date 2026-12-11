@@ -13,8 +13,6 @@
 #include <calladmin>
 #include <sourcebanspp>
 #include <sourcecomms>
-#define USES_CHAT_COLORS
-#include <shavit>
 #include <multicolors>
 #include <bugreport>
 #include <basecomm>
