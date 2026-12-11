@@ -102,10 +102,17 @@ jobs:
           rm -rf tmp_calladmin
 
           # Shavit bhoptimer
-          curl -fsSL -o deps_inc/shavit.inc https://raw.githubusercontent.com/shavitush/bhoptimer/master/addons/sourcemod/scripting/include/shavit.inc
+          git clone --depth 1 https://github.com/shavitush/bhoptimer.git tmp_shavit
+          find tmp_shavit -path "*/include/*" -type f -name "*.inc" -exec cp --parents {} deps_inc/ \; 2>/dev/null || true
+          if [ -d "tmp_shavit/addons/sourcemod/scripting/include" ]; then
+            cp -r tmp_shavit/addons/sourcemod/scripting/include/* deps_inc/
+          fi
+          rm -rf tmp_shavit
 
           # MaterialAdmin
-          curl -fsSL -o deps_inc/materialadmin.inc https://raw.githubusercontent.com/SB-MaterialAdmin/NewServer/master/scripting/include/materialadmin.inc
+          git clone --depth 1 https://github.com/SB-MaterialAdmin/NewServer.git tmp_ma
+          find tmp_ma -name "materialadmin.inc" -exec cp {} deps_inc/ \;
+          rm -rf tmp_ma
 
       - name: Compile Plugin
         run: |
