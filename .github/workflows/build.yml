@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sm_version: ["1.11", "1.12", "1.13"]
+        sm_version: ["1.10", "1.11", "1.12", "1.13"]
 
     steps:
       - name: Checkout Repository
@@ -84,7 +84,11 @@ jobs:
 
           # Discord API (Deathknife)
           git clone --depth 1 https://github.com/Deathknife/sourcemod-discord.git tmp_discord
-          cp -r tmp_discord/scripting/include/* deps_inc/
+          if [ -d "tmp_discord/include" ]; then
+            cp -r tmp_discord/include/* deps_inc/
+          else
+            cp -r tmp_discord/scripting/include/* deps_inc/
+          fi
           rm -rf tmp_discord
 
           # SourceBans++ & SourceComms++
@@ -193,7 +197,7 @@ jobs:
 
           echo "## Downloads" > $CHANGES_FILE
           echo "" >> $CHANGES_FILE
-          echo "This release includes compiled plugins for SourceMod **1.11**, **1.12**, and **1.13**." >> $CHANGES_FILE
+          echo "This release includes compiled plugins for SourceMod **1.10**, **1.11**, **1.12**, and **1.13**." >> $CHANGES_FILE
           echo "Choose the archive matching your server's SourceMod version." >> $CHANGES_FILE
           echo "" >> $CHANGES_FILE
           echo "## Installation" >> $CHANGES_FILE
