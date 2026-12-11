@@ -1282,7 +1282,7 @@ stock void GetGuilds()
 {
 	if (g_hBot != null)
 	{
-		g_hBot.GetGuilds(GuildList, _, true);
+		g_hBot.GetGuilds(GuildList, GuildListAll, true);
 	}
 }
 

@@ -373,8 +373,18 @@ public void GuildList(DiscordBot bawt, char[] id, char[] name, char[] icon, bool
 {
 	if (g_hBot != null)
 	{
-		g_hBot.GetGuildChannels(id, ChannelList, INVALID_FUNCTION, listen);
+		g_hBot.GetGuildChannels(id, ChannelList, ChannelListAll, listen);
 	}
+}
+
+public void GuildListAll(DiscordBot bot, ArrayList id, ArrayList name, ArrayList icon, ArrayList owner, ArrayList permissions, any data)
+{
+	/* Required non-null callback for SM 1.12+ WritePackFunction compatibility */
+}
+
+public void ChannelListAll(DiscordBot bot, char[] guild, ArrayList Channels, any data)
+{
+	/* Required non-null callback for SM 1.12+ WritePackFunction compatibility */
 }
 
 public void ChannelList(DiscordBot bawt, const char[] guild, DiscordChannel Channel, const bool listen)
