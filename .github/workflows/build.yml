@@ -73,13 +73,13 @@ jobs:
           rm -rf tmp_mc
 
           # AutoExecConfig
-          curl -sSL -o deps_inc/autoexecconfig.inc https://raw.githubusercontent.com/Impact123/AutoExecConfig/development/autoexecconfig.inc
+          curl -fsSL -o deps_inc/autoexecconfig.inc https://raw.githubusercontent.com/Impact123/AutoExecConfig/development/autoexecconfig.inc
 
           # SteamWorks
-          curl -sSL -o deps_inc/SteamWorks.inc https://raw.githubusercontent.com/KyleSanderson/SteamWorks/master/Pawn/includes/SteamWorks.inc
+          curl -fsSL -o deps_inc/SteamWorks.inc https://raw.githubusercontent.com/KyleSanderson/SteamWorks/master/Pawn/includes/SteamWorks.inc
 
           # SMJansson
-          curl -sSL -o deps_inc/smjansson.inc https://raw.githubusercontent.com/thraaawn/SMJansson/master/pawn/scripting/include/smjansson.inc
+          curl -fsSL -o deps_inc/smjansson.inc https://raw.githubusercontent.com/thraaawn/SMJansson/master/pawn/scripting/include/smjansson.inc
           sed -i 's/VFormat(sTmp, sizeof(sTmp), sFormat, 3);/VFormat(sTmp, tmpBufferLength, sFormat, 3);/' deps_inc/smjansson.inc
 
           # Discord API (Deathknife)
@@ -91,18 +91,21 @@ jobs:
           fi
           rm -rf tmp_discord
 
-          # SourceBans++ & SourceComms++
-          curl -sSL -o deps_inc/sourcebanspp.inc https://raw.githubusercontent.com/sbpp/sourcebans-pp/master/game/addons/sourcemod/scripting/include/sourcebanspp.inc
-          curl -sSL -o deps_inc/sourcecomms.inc https://raw.githubusercontent.com/sbpp/sourcebans-pp/master/game/addons/sourcemod/scripting/include/sourcecomms.inc
+          # SourceBans++ & SourceComms++ (including sbpp_version.inc)
+          git clone --depth 1 https://github.com/sbpp/sourcebans-pp.git tmp_sbpp
+          cp -r tmp_sbpp/game/addons/sourcemod/scripting/include/* deps_inc/
+          rm -rf tmp_sbpp
 
           # CallAdmin
-          curl -sSL -o deps_inc/calladmin.inc https://raw.githubusercontent.com/Impact123/CallAdmin/master/addons/sourcemod/scripting/include/calladmin.inc
+          git clone --depth 1 https://github.com/Impact123/CallAdmin.git tmp_calladmin
+          find tmp_calladmin -name "calladmin.inc" -exec cp {} deps_inc/ \;
+          rm -rf tmp_calladmin
 
           # Shavit bhoptimer
-          curl -sSL -o deps_inc/shavit.inc https://raw.githubusercontent.com/shavitush/bhoptimer/master/addons/sourcemod/scripting/include/shavit.inc
+          curl -fsSL -o deps_inc/shavit.inc https://raw.githubusercontent.com/shavitush/bhoptimer/master/addons/sourcemod/scripting/include/shavit.inc
 
           # MaterialAdmin
-          curl -sSL -o deps_inc/materialadmin.inc https://raw.githubusercontent.com/SB-MaterialAdmin/NewServer/master/scripting/include/materialadmin.inc
+          curl -fsSL -o deps_inc/materialadmin.inc https://raw.githubusercontent.com/SB-MaterialAdmin/NewServer/master/scripting/include/materialadmin.inc
 
       - name: Compile Plugin
         run: |
